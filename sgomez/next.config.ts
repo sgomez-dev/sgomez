@@ -24,6 +24,8 @@ if (process.env.E2E_FIXTURES === "1" && process.env.WORKERS_CI) {
 }
 
 const nextConfig: NextConfig = {
+  // Imagen Docker de forgia-prod (Dockerfile): servidor Node autocontenido. El build de Cloudflare no la define.
+  output: process.env.NEXT_OUTPUT === "standalone" ? "standalone" : undefined,
   images: {
     // Las portadas del blog viven en el almacenamiento de Supabase. Se listan solo
     // ellas para que el optimizador no sea un proxy abierto: el servidor las
