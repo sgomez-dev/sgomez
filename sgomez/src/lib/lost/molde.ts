@@ -30,7 +30,19 @@ export function safeOrigin(origin: string): string {
  * El fetch con el que el proxy se pide el molde a sí mismo. En Cloudflare un Worker no puede pedirse su propio dominio
  * con un fetch normal, así que usa el binding `WORKER_SELF_REFERENCE` de wrangler.jsonc, que entra en este mismo Worker
  * sea cual sea el host. Fuera del Worker (`next start`, vitest) no hay contexto de Cloudflare y queda el fetch global.
+ * En el servidor Node de la imagen Docker, `SELF_ORIGIN` (http://127.0.0.1:3000) manda la petición al propio proceso
+ * en vez de salir por internet y volver por el Ingress (que redirigiría http a https).
  */
+/** Cambia el origen de la URL por `SELF_ORIGIN` si está definido; si no, la deja igual. */
+export function viaSelfOrigin(input: Parameters<typeof fetch>[0], selfOrigin = process.env.SELF_ORIGIN): Parameters<typeof fetch>[0] {
+  if (!selfOrigin || !(input instanceof URL || typeof input === "string")) return input;
+  const url = new URL(input);
+  const self = new URL(selfOrigin);
+  url.protocol = self.protocol;
+  url.host = self.host;
+  return url;
+}
+
 export const selfFetch: typeof fetch = (input, init) => {
   let self: { fetch: typeof fetch } | undefined;
   try {
@@ -38,7 +50,8 @@ export const selfFetch: typeof fetch = (input, init) => {
   } catch {
     /* sin contexto de Cloudflare */
   }
-  return self ? self.fetch(input, init) : fetch(input, init);
+  if (self) return self.fetch(input, init);
+  return fetch(viaSelfOrigin(input), init);
 };
 
 async function load(lang: Lang, origin: string, fetchImpl: typeof fetch, now: () => number, timeoutMs: number): Promise<string | null> {
