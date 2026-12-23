@@ -91,14 +91,22 @@ export default function Forgia({ lang }: { lang: Lang }) {
             <p data-motion="word-reveal" style={wordRevealStyle(t(forgia.myPart, lang))} className="text-[length:var(--step-0)] leading-[1.65] text-[color:var(--text)]">
               <WordReveal text={t(forgia.myPart, lang)} />
             </p>
-            <dl className="grid grid-cols-3 gap-2 sm:gap-3">
-              {forgia.stats.map((s) => (
-                <div key={s.value} className="flex min-w-0 flex-col-reverse justify-end gap-1 rounded-[var(--radius)] bg-[color:var(--bg-2)] p-3 shadow-[inset_0_1px_0_#ffffff0f,0_10px_24px_-12px_#000] sm:p-4">
-                  <dt className="text-[length:var(--step--1)] uppercase tracking-[0.1em] text-[color:var(--text-2)]">{t(s.label, lang)}</dt>
-                  <dd className="text-[length:var(--step-2)] font-semibold leading-none tracking-[-0.03em] tabular-nums text-[color:var(--text)]">{s.value}</dd>
-                </div>
+            {/* El producto, enseñado: teal para lo que dice el bot y oro para lo ya hecho, como en la marca. */}
+            <div role="img" aria-label={t(forgia.chat.label, lang)} className="flex flex-col gap-2 text-[length:var(--step-0)] leading-[1.4]">
+              {forgia.chat.turns.map((m) => (
+                <span
+                  key={m.text.es}
+                  data-chat-turn=""
+                  className={`max-w-[84%] px-4 py-2.5 ${m.who === "bot" ? "self-end rounded-[1.1rem_1.1rem_0.3rem_1.1rem] bg-[#163039] text-[#b9dde6]" : "self-start rounded-[1.1rem_1.1rem_1.1rem_0.3rem] bg-[color:var(--bg-3)] text-[color:var(--text)]"}`}
+                >
+                  {t(m.text, lang)}
+                </span>
               ))}
-            </dl>
+              <span className="inline-flex items-center gap-2 self-end pt-1 font-semibold text-[color:var(--forge-hot)]">
+                <svg viewBox="0 0 16 16" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m3 8.5 3.2 3.2L13 4.9" /></svg>
+                {t(forgia.chat.result, lang)}
+              </span>
+            </div>
             <div className="mt-2 flex flex-wrap items-center gap-3">
               <a href={forgia.url} rel="noopener" className={GOLD_BUTTON}>
                 {c.visit}
@@ -166,13 +174,13 @@ export default function Forgia({ lang }: { lang: Lang }) {
             <h3 className="text-[length:var(--step-1)] font-semibold tracking-[-0.02em] text-[color:var(--text)]">{c.clients}</h3>
             <p className="text-[length:var(--step--1)] text-[color:var(--text-2)]">{c.clientsNote}</p>
           </div>
-          <ul className="mt-6 grid list-none grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3 [&>li:last-child:nth-child(odd)]:col-span-2 sm:[&>li:last-child:nth-child(odd)]:col-span-1">
+          <ul className="mt-6 grid list-none grid-cols-3 gap-2 sm:gap-3">
             {forgia.clients.map((cl) => (
               <li key={cl.name} className="min-w-0">
                 <a
                   href={cl.url}
                   rel="noopener"
-                  className="group flex h-24 min-h-11 items-center justify-center rounded-[var(--radius)] bg-[color:var(--bg-2)] px-5 shadow-[inset_0_1px_0_#ffffff0f] transition-[background-color,transform] duration-300 hover:-translate-y-0.5 hover:bg-[color:var(--bg-3)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--forge-gold)] sm:h-28"
+                  className="group flex h-24 min-h-11 items-center justify-center rounded-[var(--radius)] bg-[color:var(--bg-2)] px-2 sm:px-5 shadow-[inset_0_1px_0_#ffffff0f] transition-[background-color,transform] duration-300 hover:-translate-y-0.5 hover:bg-[color:var(--bg-3)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--forge-gold)] sm:h-28"
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element -- AVIF estático y pequeño, sin optimizador */}
                   <img
@@ -182,7 +190,7 @@ export default function Forgia({ lang }: { lang: Lang }) {
                     height={cl.h}
                     loading="lazy"
                     decoding="async"
-                    className="max-h-[52%] w-auto max-w-[80%] object-contain opacity-75 transition-opacity duration-300 group-hover:opacity-100"
+                    className="max-h-[52%] w-auto max-w-[88%] sm:max-w-[80%] object-contain opacity-90 transition-opacity duration-300 group-hover:opacity-100"
                   />
                 </a>
               </li>

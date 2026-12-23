@@ -22,12 +22,12 @@ function Label({ children, id }: { children: ReactNode; id: string }) {
 
 const QUOTE = "text-[length:clamp(1.125rem,1.05rem+0.4vw,1.375rem)] leading-[1.5] tracking-[-0.005em] text-[color:var(--serif-ink)] [font-family:var(--font-serif),serif] [overflow-wrap:anywhere]";
 
-/** Párrafos de una cita: cursiva solo en el primero. */
+/** Párrafos de una cita, todos en cursiva. */
 function Paragraphs({ text, lang }: { text: string; lang: string }) {
   return (
     <div className="flex flex-col gap-4">
-      {text.split("\n\n").map((para, i) => (
-        <p key={para} lang={lang} className={`${QUOTE} ${i === 0 ? "italic" : ""}`}>
+      {text.split("\n\n").map((para) => (
+        <p key={para} lang={lang} className={`${QUOTE} italic`}>
           {para}
         </p>
       ))}

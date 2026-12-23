@@ -73,6 +73,14 @@ test.describe("capítulo 04 fijado", () => {
     expect(bar.y + bar.height).toBeLessThanOrEqual(page.viewportSize()!.height);
   });
 
+  test("con el detalle más largo abierto la escena sigue cabiendo", async ({ page }) => {
+    await ready(page);
+    await scrollPin(page, 0);
+    await page.locator('#experience [data-e="desc"]').evaluateAll((els) => els.forEach((el) => ((el as HTMLDetailsElement).open = true)));
+    const fit = await page.locator("[data-pin-stage]").evaluate((el) => ({ sh: el.scrollHeight, ch: el.clientHeight }));
+    expect(fit.sh).toBeLessThanOrEqual(fit.ch);
+  });
+
   test("sin desplazamientos de layout al llegar el runtime ni al recorrer la escena", async ({ page }) => {
     await page.goto("/");
     await page.locator("#experience").scrollIntoViewIfNeeded();

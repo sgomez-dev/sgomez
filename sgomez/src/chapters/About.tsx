@@ -1,6 +1,7 @@
+import Link from "next/link";
 import { getDictionary } from "@/i18n";
 import { fill } from "@/i18n/fill";
-import type { Lang } from "@/i18n/languages";
+import { localizedPath, type Lang } from "@/i18n/languages";
 import { about } from "@/app/content";
 import { t } from "@/lib/content/localized";
 import { siteFigures } from "@/lib/content/figures";
@@ -14,10 +15,7 @@ import { WordReveal, wordRevealStyle } from "@/components/motion/WordReveal";
 export default function About({ lang }: { lang: Lang }) {
   const d = getDictionary(lang);
   const figures = siteFigures();
-  const [lead, ...rest] = t(about.description, lang)
-    .split(/\n+/)
-    .map((p) => p.trim())
-    .filter(Boolean);
+  const lead = t(about.description, lang).trim().split(/\n+/)[0]!.trim();
   const items: { key: string; n: number; template: string }[] = [
     ...(figures.years === null ? [] : [{ key: "years", n: figures.years, template: d.figures.years }]),
     { key: "projects", n: figures.projects, template: d.figures.projects },
@@ -29,13 +27,21 @@ export default function About({ lang }: { lang: Lang }) {
         <Eyebrow motion>{d.chapters.about.eyebrow}</Eyebrow>
         <Display as="h2" id="about-h" lead={d.chapters.about.heading} size="text-[length:var(--step-4)]" motion="text-reveal" className="mt-4 max-w-[22ch]" />
         <div data-reveal-scope="" className="mt-10 grid gap-10 lg:mt-14 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-16">
-          <p data-motion="word-reveal" style={wordRevealStyle(lead ?? "")} className="lg:sticky lg:top-[calc(4rem+var(--safe-top)+2rem)] lg:self-start text-[length:clamp(1.5rem,1.2rem+1.2vw,1.75rem)] font-medium leading-[1.3] tracking-[-0.02em] text-[color:var(--text)]">
-            <WordReveal text={lead ?? ""} />
+          <p data-motion="word-reveal" style={wordRevealStyle(lead)} className="lg:sticky lg:top-[calc(4rem+var(--safe-top)+2rem)] lg:self-start text-[length:clamp(1.5rem,1.2rem+1.2vw,1.75rem)] font-medium leading-[1.3] tracking-[-0.02em] text-[color:var(--text)]">
+            <WordReveal text={lead} />
           </p>
           <div className="space-y-5 text-[length:var(--step-0)] leading-[1.65] text-[color:var(--text-2)]">
-            {rest.map((p, i) => (
-              <p key={i} data-motion="lede">{p}</p>
+            {about.home.map((p, i) => (
+              <p key={i} data-motion="lede">{t(p, lang)}</p>
             ))}
+            <Link
+              href={localizedPath(lang, "/about")}
+              prefetch={false}
+              className="inline-flex min-h-11 items-center font-medium text-[color:var(--light-1)] underline decoration-[color:var(--line)] underline-offset-4 hover:decoration-current focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--light-1)]"
+            >
+              {d.chapters.about.more}
+              <span aria-hidden="true">&nbsp;→</span>
+            </Link>
           </div>
         </div>
         <dl className="mt-14 grid gap-5 sm:grid-cols-[repeat(auto-fit,minmax(0,1fr))]">
