@@ -58,9 +58,9 @@ for (const l of LANGS) {
       const positions = anchors.map((a) => sectionIds.indexOf(a));
       expect(positions.every((p) => p >= 0)).toBe(true);
       expect([...positions].sort((a, b) => a - b)).toEqual(positions);
-      // Después de las anclas van los dos enlaces externos: Skills y Blog.
+      // Después de las anclas van los externos que hoy abren (el blog está parado: lib/content/live.ts).
       const rest = hrefs.filter((h) => !h.includes("#") && h.startsWith("https://"));
-      expect(rest).toEqual(["https://skills.sgomez.dev", "https://blog.sgomez.dev"]);
+      expect(rest).toEqual(["https://skills.sgomez.dev"]);
     });
   });
 }

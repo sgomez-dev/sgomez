@@ -127,7 +127,12 @@ const es = {
     cv: "Descargar CV",
   },
   contact: {
-    emailLabel: "O escríbeme directamente",
+    whatsapp: {
+      label: "Escríbeme por WhatsApp",
+      message: "Hola Santiago, vi tu web y me gustaría contarte algo.",
+    },
+    byEmail: "O por correo, con el mensaje empezado",
+    emailLabel: "Mi correo",
     profiles: "Perfiles",
     intent: {
       freelance: {
@@ -152,7 +157,7 @@ const es = {
   },
   figures: {
     years: "{n} años construyendo software",
-    projects: "{n} proyectos en producción",
+    projects: "{n} proyectos construidos",
     certs: "{n} certificaciones",
   },
   recommendations: {

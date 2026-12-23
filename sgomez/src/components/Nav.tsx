@@ -1,3 +1,4 @@
+import { liveUrl } from "@/lib/content/live";
 import Link from "next/link";
 import { getDictionary } from "@/i18n";
 import { localizedPath, type Lang } from "@/i18n/languages";
@@ -24,7 +25,7 @@ export default function Nav({ lang }: { lang: Lang }) {
   const external = [
     { href: "https://skills.sgomez.dev", label: d.nav.skills },
     { href: "https://blog.sgomez.dev", label: d.nav.blog },
-  ];
+  ].filter((l) => l.href.startsWith("/") || liveUrl(l.href) === l.href);
 
   return (
     <header className="[view-transition-name:site-nav] fixed inset-x-0 top-0 z-50 h-[calc(4rem+var(--safe-top))] pt-[var(--safe-top)] bg-[color-mix(in_oklab,var(--bg)_82%,transparent)] shadow-[0_10px_30px_-18px_var(--lo)] backdrop-blur-[12px]">

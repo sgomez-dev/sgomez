@@ -1,3 +1,4 @@
+import { contactWhatsapp } from "@/lib/contact/whatsapp";
 import { CLAUDE_CANVAS, FORGIA, IDENTITY } from "@/app/seo";
 import { about } from "@/app/content";
 import { LANGS, localizedPath, type Lang } from "@/i18n/languages";
@@ -190,12 +191,12 @@ function buildContact(lang: Lang): StaticPage {
       "Contact · Santiago Gómez de la Torre Romero | sgomez.dev",
     ),
     description: x(
-      "Cómo contactar con Santiago Gómez de la Torre Romero: email, LinkedIn y GitHub. Disponible para freelance y colaboraciones de IA/LLM y full-stack desde Cantabria, España.",
-      "How to contact Santiago Gómez de la Torre Romero: email, LinkedIn and GitHub. Available for freelance work and AI/LLM and full-stack collaborations from Cantabria, Spain.",
+      "Cómo contactar con Santiago Gómez de la Torre Romero: WhatsApp, email, LinkedIn y GitHub. Disponible para freelance y colaboraciones de IA/LLM y full-stack desde Cantabria, España.",
+      "How to contact Santiago Gómez de la Torre Romero: WhatsApp, email, LinkedIn and GitHub. Available for freelance work and AI/LLM and full-stack collaborations from Cantabria, Spain.",
     ),
     lead: x(
-      "La vía directa es el email. Respondo en español o en inglés.",
-      "The direct route is email. I reply in Spanish or English.",
+      "La vía más rápida es WhatsApp; para ofertas de empleo, mejor el email. Respondo en español o en inglés.",
+      "WhatsApp is the fastest route; for job offers, email works better. I reply in Spanish or English.",
     ),
     sections: [
       {
@@ -206,11 +207,16 @@ function buildContact(lang: Lang): StaticPage {
             kind: "links",
             items: [
               {
+                label: "WhatsApp",
+                href: contactWhatsapp(lang),
+                note: x("La vía más rápida para contarme un proyecto.", "The fastest way to tell me about a project."),
+              },
+              {
                 label: EMAIL,
                 href: `mailto:${EMAIL}`,
                 note: x(
-                  "Email directo. La vía preferente para propuestas de trabajo.",
-                  "Direct email. The preferred route for work proposals.",
+                  "Email directo. Mejor para ofertas de empleo.",
+                  "Direct email. Better for job offers.",
                 ),
               },
               {
@@ -239,8 +245,8 @@ function buildContact(lang: Lang): StaticPage {
           {
             kind: "paragraph",
             text: x(
-              "No hay formulario en esta web y no se recoge ningún dato al visitarla. Escribir un email es todo lo que hace falta, y así el mensaje queda en tu bandeja de enviados y no en una base de datos que no puedes consultar.",
-              "There is no form on this website and no data is collected when you visit it. Sending an email is all it takes, so the message stays in your sent folder and not in a database you can't look at.",
+              "No hay formulario en esta web y no se recoge ningún dato al visitarla. El mensaje sale de tu WhatsApp o de tu correo, así que te quedas con una copia y no acaba en una base de datos que no puedes consultar.",
+              "There is no form on this website and no data is collected when you visit it. The message leaves from your own WhatsApp or email, so you keep a copy and it doesn't end up in a database you can't look at.",
             ),
           },
         ],
@@ -372,8 +378,8 @@ function buildPrivacy(lang: Lang): StaticPage {
                 "Analytics: none. There is no Google Analytics, no Tag Manager, no Plausible and no other measurement script.",
               ),
               x(
-                "Formularios: ninguno. El contacto es un enlace mailto, así que el mensaje sale de tu cliente de correo y no pasa por este servidor.",
-                "Forms: none. Contact is a mailto link, so the message leaves from your email client and does not pass through this server.",
+                "Formularios: ninguno. El contacto son enlaces a WhatsApp y a tu correo, así que el mensaje sale de tu aplicación y no pasa por este servidor.",
+                "Forms: none. Contact is a WhatsApp link or a mailto link, so the message leaves from your own app and does not pass through this server.",
               ),
               x(
                 "Publicidad y perfilado: ninguno. No se venden ni se ceden datos, porque no hay datos que ceder.",

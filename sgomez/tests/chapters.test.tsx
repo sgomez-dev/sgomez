@@ -1,3 +1,4 @@
+import { liveUrl } from "@/lib/content/live";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import Hero from "@/chapters/Hero";
@@ -143,7 +144,8 @@ describe("capítulos 04–07", () => {
       expect(html).toContain('data-motion="timeline"');
       for (const p of getProjects(lang)) {
         // Sin aria-label (WCAG 2.5.3): la acción es texto solo para lectores dentro del enlace.
-        expect(html).toContain(`${esc(p.title)}<span class="sr-only">. ${d.projects.open}</span>`);
+        const action = `<span class="sr-only">. ${d.projects.open}</span>`;
+        expect(html).toContain(liveUrl(p.url) ? `${esc(p.title)}${action}` : esc(p.title));
       }
       expect(html).toContain('rel="noopener"');
     });

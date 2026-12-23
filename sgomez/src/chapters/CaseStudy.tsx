@@ -1,3 +1,4 @@
+import { liveUrl } from "@/lib/content/live";
 import Link from "next/link";
 import { getDictionary } from "@/i18n";
 import { fill } from "@/i18n/fill";
@@ -104,12 +105,14 @@ export default function CaseStudy({ lang, study }: { lang: Lang; study: CaseStud
             <section id="links" aria-labelledby="links-h" className={SECTION}>
               <h2 id="links-h" className={H2}>{d.links}</h2>
               <ul className="flex list-none flex-col gap-1">
-                <li className={BODY}>
-                  <a href={study.url} target="_blank" rel="noopener noreferrer" className={`inline-flex min-h-11 items-center ${LINK}`}>
-                    {d.source}
-                  </a>
-                  <span>, {shown(study.url)}</span>
-                </li>
+                {liveUrl(study.url) === study.url ? (
+                  <li className={BODY}>
+                    <a href={study.url} target="_blank" rel="noopener noreferrer" className={`inline-flex min-h-11 items-center ${LINK}`}>
+                      {d.source}
+                    </a>
+                    <span>, {shown(study.url)}</span>
+                  </li>
+                ) : null}
                 {study.repo ? (
                   <li className={BODY}>
                     <a href={study.repo} target="_blank" rel="noopener noreferrer" className={`inline-flex min-h-11 items-center ${LINK}`}>

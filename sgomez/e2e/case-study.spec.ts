@@ -34,7 +34,7 @@ test.describe("caso de estudio: contenido", () => {
         await expect(time).toHaveAttribute("datetime", "2026-10-02");
         await expect(time).toContainText("2026");
         // enlace «Fuente» a la URL indicada
-        const source = page.getByRole("link", { name: lang === "es" ? "Fuente" : "Source", exact: true });
+        const source = page.getByRole("link", { name: lang === "es" ? "Repositorio" : "Repository", exact: true });
         await expect(source).toBeVisible();
         expect(await source.getAttribute("href")).toMatch(/^https:\/\//);
         // al menos un enlace interno a otro caso y la variante markdown
