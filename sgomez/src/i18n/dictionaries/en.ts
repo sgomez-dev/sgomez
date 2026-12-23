@@ -25,6 +25,7 @@ const en: Dictionary = {
     about: {
       eyebrow: "About",
       heading: "A software engineer who treats AI as a working tool",
+      more: "The whole story",
     },
     build: {
       eyebrow: "How I build",
@@ -41,6 +42,7 @@ const en: Dictionary = {
     experience: {
       eyebrow: "Experience",
       heading: "Where I've worked and what I've left running",
+      more: "More detail",
     },
     work: {
       eyebrow: "Work",

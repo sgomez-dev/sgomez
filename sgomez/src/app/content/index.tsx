@@ -22,6 +22,8 @@ export type CaseStudyContent = {
 export type ProjectContent = {
   title: string
   desc: Localized
+  /** Versión de la ficha de la portada, si `desc` es larga o ya se cuenta entera en Open source. La API publica `desc`. */
+  short?: Localized
   stack: string
   link: string
   caseStudy?: CaseStudyContent
@@ -34,6 +36,12 @@ export const hero = {
 }
 
 export const about = {
+  /** Lo que se lee en la portada, tras la primera frase de `description`. La historia entera está en /about y en la API. */
+  home: [
+    { es: 'Siempre me atrapó entender cómo funciona todo por dentro. Esa curiosidad se convirtió en mi forma de trabajar, que consiste en entender para construir y construir para mejorar.', en: 'I have always been hooked on understanding how everything works on the inside. That curiosity became my way of working, which is to understand in order to build and to build in order to improve.' },
+    { es: 'Vengo de la administración de sistemas, el desarrollo web y la nube. Hoy construyo IA que llega a producto y que se puede medir, con búsqueda semántica, evaluación propia y modelos de lenguaje integrados en el producto real.', en: 'I come from systems administration, web development and the cloud. Today I build AI that reaches the product and can be measured, with semantic search, my own evals and language models integrated into the real product.' },
+    { es: 'En 2026 cofundé Forgia, donde soy CTO y llevo toda la parte técnica. También creé y mantengo NudaUI, una librería open-source de componentes, y organizo eventos con GDG Santander.', en: 'In 2026 I co-founded Forgia, where I am the CTO and lead the whole technical side. I also created and maintain NudaUI, an open-source component library, and I organize events with GDG Santander.' },
+  ],
   description: { es: `
 Hay personas que llegan a la tecnología por casualidad. Yo no.
 A mí siempre me atrapó entender cómo funciona todo por dentro: cómo se despliega un servicio, por qué un sistema falla, qué hace que una interfaz fluya o se rompa. Con el tiempo, esa curiosidad dejó de ser un impulso y se convirtió en mi forma de trabajar, que consiste en entender para construir y construir para mejorar.
@@ -96,7 +104,7 @@ export const skyquetz = {
   cta: 'skyquetz.com',
   logo: '/brand/skyquetz-logo.webp',
   logoAlt: { es: 'Logotipo de SkyQuetz Consulting', en: 'SkyQuetz Consulting logo' },
-  desc: { es: 'Consultora tecnológica que fundé en 2026 con tres socios más. Construimos software a medida para negocios de habla hispana, desde sistemas y plataformas hasta automatizaciones, tiendas y páginas web. Todo en remoto y sin intermediarios, porque cada proyecto lo lidera en persona el ingeniero que lo escribe.', en: 'A technology consultancy I founded in 2026 with three more partners. We build custom software for Spanish-speaking businesses, from systems and platforms to automations, online stores and websites. All of it remote and with no intermediaries, because every project is led in person by the engineer who writes it.' },
+  desc: { es: 'Consultora tecnológica que cofundé en 2026 con tres socios más. Construimos software a medida para negocios de habla hispana, desde sistemas y plataformas hasta automatizaciones, tiendas y páginas web. Todo en remoto y sin intermediarios, porque cada proyecto lo lidera en persona el ingeniero que lo escribe.', en: 'A technology consultancy I co-founded in 2026 with three more partners. We build custom software for Spanish-speaking businesses, from systems and platforms to automations, online stores and websites. All of it remote and with no intermediaries, because every project is led in person by the engineer who writes it.' },
   myPart: { es: 'Mi parte es la ingeniería, que incluye la arquitectura, el código y los productos propios que salen de la casa.', en: 'My part is the engineering, which covers the architecture, the code and the in-house products that come out of the company.' },
   stats: [
     { value: '2026', label: { es: 'fundada', en: 'founded' } },
@@ -127,8 +135,8 @@ export const skyquetz = {
  * Forgia, la segunda empresa que cofundé (junio de 2026).
  *
  * Mismo criterio que `FORGIA` en seo.ts: solo lo que se puede comprobar. Son dos socios y la parte de Santiago
- * es toda la técnica. No se publican las cifras de marketing de forgia.es ni su eslogan, así que las cifras de
- * aquí son la fecha, los socios y su parte. El canal que se nombra es WhatsApp, el único que la marca da por soportado.
+ * es toda la técnica. No se publican las cifras de marketing de forgia.es ni su eslogan, así que
+ * aquí no hay cifras. El canal que se nombra es WhatsApp, el único que la marca da por soportado.
  * `who` es la semántica de color de la marca: teal para lo que hace el bot y oro para lo que hace una persona.
  */
 export const forgia = {
@@ -137,13 +145,18 @@ export const forgia = {
   cta: 'forgia.es',
   logo: '/brand/forgia-logo.svg',
   logoAlt: { es: 'Logotipo de Forgia', en: 'Forgia logo' },
-  desc: { es: 'Empresa que fundé en junio de 2026 en Santander con otro socio. Su producto, Forgia IA, es un sistema de bots de IA que atiende por WhatsApp a los clientes de un negocio y cualifica sus leads, para que una persona entre en la conversación cuando hay algo que cerrar.', en: `A company I founded in June 2026 in Santander with one other partner. Its product, Forgia IA, is an AI bot system that answers a business's customers on WhatsApp and qualifies its leads, so that a person steps into the conversation when there is something to close.` },
+  desc: { es: 'Empresa que cofundé en junio de 2026 en Santander con otro socio. Su producto, Forgia IA, es un sistema de bots de IA que atiende por WhatsApp a los clientes de un negocio y cualifica sus leads, para que una persona entre en la conversación cuando hay algo que cerrar.', en: `A company I co-founded in June 2026 in Santander with one other partner. Its product, Forgia IA, is an AI bot system that answers a business's customers on WhatsApp and qualifies its leads, so that a person steps into the conversation when there is something to close.` },
   myPart: { es: 'Somos dos socios y soy el CTO. Mi parte es toda la técnica, desde la arquitectura y el desarrollo hasta los bots y el CRM.', en: 'There are two of us and I am the CTO. My part is the whole technical side, from the architecture and the development to the bots and the CRM.' },
-  stats: [
-    { value: '2026', label: { es: 'fundada', en: 'founded' } },
-    { value: '2', label: { es: 'socios', en: 'partners' } },
-    { value: '100%', label: { es: 'de la técnica', en: 'of the tech' } },
-  ],
+  /** Conversación de ejemplo, la misma idea que en links.sgomez.dev: enseña el producto en vez de contarlo. */
+  chat: {
+    label: { es: 'Ejemplo. Un cliente pide mesa para cuatro, el bot de Forgia le ofrece una y confirma la reserva.', en: 'Example. A customer asks for a table for four, the Forgia bot offers one and confirms the booking.' },
+    turns: [
+      { who: 'client', text: { es: 'Hola, ¿tienen mesa para cuatro esta noche?', en: 'Hi, do you have a table for four tonight?' } },
+      { who: 'bot', text: { es: 'Sí, me queda una junto a la ventana. ¿Se la reservo?', en: 'Yes, I have one left by the window. Shall I book it for you?' } },
+      { who: 'client', text: { es: 'Perfecto, a nombre de Laura', en: 'Perfect, under the name Laura' } },
+    ],
+    result: { es: 'Reserva confirmada por el bot', en: 'Booking confirmed by the bot' },
+  },
   pieces: [
     {
       name: { es: 'Bot inbound', en: 'Inbound bot' },
@@ -167,15 +180,15 @@ export const forgia = {
    * losa oscura del capítulo.
    */
   clients: [
-    { name: 'Expoplaza', logo: '/brand/clientes/expoplaza.avif', w: 800, h: 322, url: 'https://www.expoplaza.ec/' },
-    { name: 'Ultracom', logo: '/brand/clientes/ultracom.avif', w: 810, h: 264, url: 'https://netlife-ultra.com/' },
+    { name: 'Expoplaza', logo: '/brand/clientes/expoplaza.avif', w: 480, h: 193, url: 'https://www.expoplaza.ec/' },
+    { name: 'Ultracom', logo: '/brand/clientes/ultracom.avif', w: 480, h: 156, url: 'https://netlife-ultra.com/' },
     { name: 'WFC Soluciones', logo: '/brand/clientes/wfc.avif', w: 388, h: 228, url: 'https://wfcsoluciones.com/' },
     { name: 'NuMe', logo: '/brand/clientes/nume.avif', w: 277, h: 156, url: 'https://nume-now.com/' },
-    { name: 'Doctor Import', logo: '/brand/clientes/doctorimport.avif', w: 773, h: 351, url: 'https://drpromedic.com/' },
+    { name: 'Doctor Import', logo: '/brand/clientes/doctorimport.avif', w: 480, h: 218, url: 'https://drpromedic.com/' },
     { name: 'La Primera Sardinero', logo: '/brand/clientes/laprimera.avif', w: 470, h: 233, url: 'https://laprimerasardinero.com/' },
-    { name: 'Hacienda Granada', logo: '/brand/clientes/haciendagranada.avif', w: 660, h: 293, url: 'https://grupoplatos.com/hacienda-granada' },
+    { name: 'Hacienda Granada', logo: '/brand/clientes/haciendagranada.avif', w: 480, h: 213, url: 'https://grupoplatos.com/hacienda-granada' },
     { name: 'La Casa de los Platos', logo: '/brand/clientes/casadelosplatos.avif', w: 480, h: 433, url: 'https://grupoplatos.com/la-casa-de-los-platos' },
-    { name: 'La Bocha', logo: '/brand/clientes/labocha.avif', w: 800, h: 235, url: 'https://grupoplatos.com/la-bocha' },
+    { name: 'La Bocha', logo: '/brand/clientes/labocha.avif', w: 480, h: 141, url: 'https://grupoplatos.com/la-bocha' },
   ],
 } as const
 
@@ -206,7 +219,7 @@ export const certifications = [
 export const FEATURED_CERTIFICATIONS = ["McKinsey.org Forward Program", "Software Engineer Intern", "SCHNEIDER ELECTRIC Hackathon 2025 - IT Challenge"] as const;
 
 export const projects: ProjectContent[] = [
-  { title: 'Claude Canvas', desc: { es: `${CLAUDE_CANVAS.description} Es un fork del proof of concept de David Siegel, ampliado a fondo, con una sola capa de IPC donde había dos incompatibles, primitivas reutilizables, composición, más de 600 tests y CI en tres sistemas operativos donde no había ninguno.`, en: `${CLAUDE_CANVAS.descriptionEn} It is a fork of David Siegel's proof of concept, extended at length, with one IPC layer where there had been two incompatible ones, reusable primitives, composition, more than 600 tests and CI on three operating systems where there had been none.` }, stack: 'TypeScript, Bun, React, Ink, tmux', link: 'https://claude-canvas.sgomez.dev', caseStudy: {
+  { title: 'Claude Canvas', desc: { es: `${CLAUDE_CANVAS.description} Es un fork del proof of concept de David Siegel, ampliado a fondo, con una sola capa de IPC donde había dos incompatibles, primitivas reutilizables, composición, más de 600 tests y CI en tres sistemas operativos donde no había ninguno.`, en: `${CLAUDE_CANVAS.descriptionEn} It is a fork of David Siegel's proof of concept, extended at length, with one IPC layer where there had been two incompatible ones, reusable primitives, composition, more than 600 tests and CI on three operating systems where there had been none.` }, short: { es: 'Plugin de Claude Code que le da a Claude una pantalla propia. Abre un panel interactivo en la terminal, junto a la conversación, y tu respuesta le vuelve como un valor exacto. Es un fork, ampliado a fondo, del proof of concept de David Siegel.', en: "Claude Code plugin that gives Claude a screen of its own. It opens an interactive terminal pane next to the conversation, and your answer comes back to it as an exact value. It is a fork, extended at length, of David Siegel's proof of concept." }, stack: 'TypeScript, Bun, React, Ink, tmux', link: 'https://claude-canvas.sgomez.dev', caseStudy: {
     problem: {
       es: `En Claude Code, cuando Claude necesita que elijas un fichero, apruebes un cambio o rellenes unos datos, la respuesta va en prosa y Claude tiene que interpretarla. Claude Canvas abre un panel interactivo junto a la conversación y devuelve tu respuesta como un valor exacto.`,
       en: `In Claude Code, when Claude needs you to pick a file, approve a change or fill in some details, your answer comes back as prose that Claude has to interpret. Claude Canvas opens an interactive pane next to the conversation and returns your answer as an exact value.`,
@@ -239,7 +252,7 @@ export const projects: ProjectContent[] = [
     updated: '2026-10-02',
     repo: 'https://github.com/sgomez-dev/nudaui-rag',
   } },
-  { title: 'NudaUI', desc: { es: 'Librería open-source de más de 1.500 componentes y animaciones UI copy-paste, framework-agnósticos (HTML + CSS, JS solo cuando hace falta), organizados en 81 categorías. Cero dependencias, cero build. Creador y único mantenedor.', en: 'Open-source library of more than 1,500 copy-paste UI components and animations, framework-agnostic (HTML + CSS, JS only when needed), organized in 81 categories. Zero dependencies, zero build. Creator and sole maintainer.' }, stack: 'Next.js, TypeScript, CSS, framework-agnostic', link: 'https://nudaui.dev', caseStudy: {
+  { title: 'NudaUI', desc: { es: 'Librería open-source de más de 1.500 componentes y animaciones UI copy-paste, framework-agnósticos (HTML + CSS, JS solo cuando hace falta), organizados en 81 categorías. Cero dependencias, cero build. Creador y único mantenedor.', en: 'Open-source library of more than 1,500 copy-paste UI components and animations, framework-agnostic (HTML + CSS, JS only when needed), organized in 81 categories. Zero dependencies, zero build. Creator and sole maintainer.' }, short: { es: 'Más de 1.500 componentes y animaciones para copiar y pegar en cualquier framework, sin dependencias ni build. Soy su creador y único mantenedor.', en: 'More than 1,500 components and animations to copy and paste into any framework, with no dependencies and no build. I am its creator and only maintainer.' }, stack: 'Next.js, TypeScript, CSS, framework-agnostic', link: 'https://nudaui.dev', caseStudy: {
     problem: {
       es: `Las librerías de animaciones atan a un framework y pesan de más, y quien trabaja con Laravel, Django, Rails o HTML plano se queda fuera.`,
       en: `Animation libraries tie you to a framework and weigh too much, and anyone working with Laravel, Django, Rails or plain HTML is left out.`,

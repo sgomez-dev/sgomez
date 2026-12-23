@@ -46,8 +46,8 @@ describe("escena fijada del capítulo 04", () => {
     expect(css.lastIndexOf("@media screen and (prefers-reduced-motion: no-preference)", at)).toBeGreaterThan(-1);
     expect(block).not.toMatch(/\[data-pin-stage\] h2\s*\{[^}]*font-size/);
   });
-  it("el resumen solo se muestra fijado y el texto completo sigue en el DOM (recortado, no display none)", () => {
-    expect(block).toMatch(/\[data-e="summary"\]\s*\{[^}]*display:\s*block/);
+  it("el resumen y el detalle plegado se ven también con la escena fijada", () => {
+    expect(block).not.toMatch(/\[data-e="summary"\]\s*\{[^}]*display:\s*none/);
     expect(block).not.toMatch(/\[data-e="desc"\]\s*\{[^}]*display:\s*none/);
   });
   it("la pista nunca se desplaza hacia la derecha si cabe entera", () => {

@@ -8,7 +8,6 @@ const FILES = [
   "inter-tight-latin-400-normal.woff2",
   "inter-tight-latin-500-normal.woff2",
   "inter-tight-latin-600-normal.woff2",
-  "instrument-serif-latin-400-normal.woff2",
   "instrument-serif-latin-400-italic.woff2",
 ];
 

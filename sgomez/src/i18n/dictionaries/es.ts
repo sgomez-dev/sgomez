@@ -23,6 +23,7 @@ const es = {
     about: {
       eyebrow: "Sobre mí",
       heading: "Ingeniero de software, con la IA como herramienta de trabajo",
+      more: "Toda la historia",
     },
     build: {
       eyebrow: "Cómo construyo",
@@ -39,6 +40,7 @@ const es = {
     experience: {
       eyebrow: "Experiencia",
       heading: "Dónde he trabajado y qué he dejado funcionando",
+      more: "Más detalle",
     },
     work: {
       eyebrow: "Proyectos",

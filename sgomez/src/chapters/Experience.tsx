@@ -45,10 +45,18 @@ export default function Experience({ lang }: { lang: Lang }) {
               </p>
               <h3 data-e="role" className="text-[length:var(--step-1)] font-semibold leading-[1.15] tracking-[-0.02em] text-[color:var(--text)]">{e.role}</h3>
               <p data-e="org" className="text-[length:var(--step-0)] text-[color:var(--light-2)]">{e.organization}</p>
-              <p data-e="desc" className="text-[length:var(--step-0)] leading-[1.6] text-[color:var(--text-2)]">{e.description}</p>
-              <p data-e="summary" aria-hidden="true" className="hidden">
-                {t(e.summary, lang)}
-              </p>
+              <p data-e="summary" className="text-[length:var(--step-0)] leading-[1.55] text-[color:var(--text)]">{t(e.summary, lang)}</p>
+              {/* El detalle, a un toque, también en la escena fijada. */}
+              <details data-e="desc" className="group/more relative">
+                <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 text-[length:var(--step-0)] font-medium text-[color:var(--light-1)] underline decoration-[color:var(--line)] underline-offset-4 hover:decoration-current focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--light-1)] [&::-webkit-details-marker]:hidden">
+                  {d.chapters.experience.more}
+                  <span className="sr-only">. {e.organization}</span>
+                  <svg aria-hidden="true" focusable="false" viewBox="0 0 12 12" className="size-[0.8em] transition-transform group-open/more:rotate-90" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M4.5 2 8.5 6 4.5 10" />
+                  </svg>
+                </summary>
+                <p className="pt-1 text-[length:var(--step-0)] leading-[1.6] text-[color:var(--text-2)]">{e.description}</p>
+              </details>
             </li>
           ))}
         </ol>

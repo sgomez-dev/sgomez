@@ -20,7 +20,7 @@ import { CLAUDE_CANVAS } from "@/app/seo";
 import { siteFigures } from "@/lib/content/figures";
 import { getDictionary } from "@/i18n";
 import { fill } from "@/i18n/fill";
-import { about, experience } from "@/app/content";
+import { about, forgia, experience } from "@/app/content";
 import { t } from "@/lib/content/localized";
 
 const figuresMock = vi.hoisted(() => ({ override: null as null | { years: number | null; projects: number; certifications: number } }));
@@ -180,13 +180,17 @@ describe("capítulos 04–07", () => {
         expect(html.match(/data-forge-node="you"/g)).toHaveLength(1);
         expect(html).toContain(esc(d.chapters.forgia.whoYou));
       });
-      it("su parte se enciende palabra a palabra y las cifras son solo las ciertas", () => {
+      it("su parte se enciende palabra a palabra y no hay cifras de relleno", () => {
         expect(html).toContain('data-motion="word-reveal"');
-        for (const v of ["2026", ">2<", "100%"]) expect(html).toContain(v);
+        expect(html).not.toContain("<dl");
       });
       it("ni las cifras de marketing de forgia.es ni nada que empiece invisible", () => {
         for (const bad of ["+18", "78%", "78 %", "&lt;1 s", "99,8", "99.8"]) expect(html).not.toContain(bad);
         expect(html).not.toMatch(/opacity:\s*0[;"]/);
+      });
+      it("la conversación de ejemplo se lee como una sola imagen con su descripción", () => {
+        expect(html).toContain(`role="img" aria-label="${esc(t(forgia.chat.label, lang))}"`);
+        expect(html.match(/data-chat-turn=""/g)).toHaveLength(forgia.chat.turns.length);
       });
       it("los adornos de la forja no se leen", () => {
         for (const attr of ["data-ember", "data-forge-node", "data-forge-bar"]) {

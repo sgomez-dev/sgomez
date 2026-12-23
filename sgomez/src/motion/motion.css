@@ -337,9 +337,11 @@
         width: min(38rem, 46vw);
         gap: 0.75rem;
         padding: 0 clamp(1.5rem, 3vw, 3rem);
-        border-width: 0 0 0 1px;
+        border: 0 solid var(--line);
+        border-left-width: 1px;
         border-radius: 0;
         background: transparent;
+        box-shadow: none;
       }
       :root[data-motion-state="on"] [data-pin] [data-e="period"] {
         font-size: var(--step-0);
@@ -355,21 +357,20 @@
         color: var(--text-2);
       }
       :root[data-motion-state="on"] [data-pin] [data-e="summary"] {
-        display: block;
-        margin-top: 0.5rem;
+        margin-top: 0.25rem;
         max-width: 32ch;
         font-size: max(0.9375rem, var(--step-1));
         line-height: 1.4;
         color: var(--text);
       }
       :root[data-motion-state="on"] [data-pin] [data-e="desc"] {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        margin: -1px;
-        overflow: hidden;
-        clip-path: inset(50%);
-        white-space: nowrap;
+        max-width: 62ch;
+      }
+      /* Abierto, el detalle más largo tiene que caber en la escena desde 768 px de alto. */
+      :root[data-motion-state="on"] [data-pin] [data-e="desc"] p {
+        padding-top: 0;
+        font-size: var(--step--1);
+        line-height: 1.5;
       }
       :root[data-motion-state="on"] [data-pin-progress] {
         display: block;
@@ -528,11 +529,17 @@
   }
 }
 
+/* El cristal del vídeo nació azul y violeta. En la losa de Forgia es metal al rojo que se enfría hasta el logotipo crema. */
+@keyframes mo-deco-forge-cool {
+  0%, 62% { filter: sepia(1) saturate(2.1) hue-rotate(-12deg) brightness(1.02); }
+  100% { filter: sepia(0) saturate(1) hue-rotate(0deg) brightness(1); }
+}
 /* El logotipo de Forgia que se forma con cristal (MonogramReveal). Mientras suena el vídeo la brasa del DOM no se ve (el
    vídeo la dibuja apagada encima del punto, como el 0 % de mo-heat-ember). Al terminar, la brasa toma el relevo apagada y
    se enciende por tiempo, una vez, en vez de seguir el scroll: el vídeo ya ha sido la entrada del logotipo. Sin vídeo
    (movimiento reducido, Save-Data, sin JS, equipo modesto) data-monogram no pasa de "poster" y la brasa es la de siempre. */
 @media (prefers-reduced-motion: no-preference) {
+  #forgia [data-monogram-video] { animation: mo-deco-forge-cool 2500ms linear 1 both; }
   :root[data-motion-state="on"] [data-monogram="playing"] > [data-ember] {
     opacity: 0;
     animation: none;

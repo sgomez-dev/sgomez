@@ -57,7 +57,6 @@ export default function Certifications({ lang }: { lang: Lang }) {
     .filter((g) => g.certs.length > 0)
     .sort((a, b) => b.certs.length - a.certs.length);
   const years = all.map((c) => year(c.date)).filter(Number.isFinite);
-  const label = (c: Certification) => `${c.title}, ${c.institution}, ${c.date}. ${d.credential}`;
 
   return (
     <>
@@ -71,7 +70,6 @@ export default function Certifications({ lang }: { lang: Lang }) {
             <a
               href={c.credential_url}
               rel="noopener"
-              aria-label={label(c)}
               className={`group relative flex min-h-11 w-full flex-col gap-5 overflow-hidden neu bg-[radial-gradient(90%_70%_at_0%_0%,color-mix(in_oklab,var(--light-1)_18%,transparent),transparent_70%)] p-5 transition-colors hover:border-[color:var(--light-1)] sm:p-6 ${focus}`}
             >
               <span className="flex items-start justify-between gap-3">
@@ -82,6 +80,7 @@ export default function Certifications({ lang }: { lang: Lang }) {
               <span className="mt-auto flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
                 <span className="text-[length:var(--step--1)] text-[color:var(--text-2)]">{c.institution}</span>
                 <span className="text-[length:var(--step--1)] uppercase tracking-[0.1em] text-[color:var(--light-2)]">{c.date}</span>
+                <span className="sr-only">. {d.credential}</span>
               </span>
             </a>
           </li>
@@ -120,11 +119,11 @@ export default function Certifications({ lang }: { lang: Lang }) {
                     <a
                       href={c.credential_url}
                       rel="noopener"
-                      aria-label={label(c)}
                       className={`group flex min-h-11 items-center justify-between gap-3 py-2 text-[length:var(--step--1)] text-[color:var(--text-2)] transition-colors hover:text-[color:var(--text)] ${focus}`}
                     >
                       <span className="min-w-0 [overflow-wrap:anywhere]">{c.title}</span>
                       <span className="shrink-0 tabular-nums text-[color:var(--light-2)]">{year(c.date)}</span>
+                      <span className="sr-only">. {d.credential}</span>
                     </a>
                   </li>
                 ))}

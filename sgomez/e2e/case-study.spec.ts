@@ -223,10 +223,10 @@ test.describe("la ficha de la home enlaza al caso", () => {
 
   test("la ficha lleva el 1.500 de NudaUI y el RAG conserva su 1.000+", async ({ page }) => {
     await page.goto("/");
-    await expect(page.locator('#work li:has(a[data-case-link="nudaui"])')).toContainText("más de 1.500 componentes");
+    await expect(page.locator('#work li:has(a[data-case-link="nudaui"])')).toContainText("Más de 1.500 componentes");
     await expect(page.locator('#work li:has(a[data-case-link="nudaui-semantic-search-rag"])')).toContainText("1.000+");
     await page.goto("/en");
-    await expect(page.locator('#work li:has(a[data-case-link="nudaui"])')).toContainText("more than 1,500");
+    await expect(page.locator('#work li:has(a[data-case-link="nudaui"])')).toContainText("More than 1,500");
   });
 });
 
