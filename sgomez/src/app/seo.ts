@@ -229,9 +229,9 @@ export const CLAUDE_CANVAS = {
     "A Claude Code plugin that gives Claude a display of its own. It opens an interactive terminal pane beside the conversation, you act in it, and your answer comes back as an exact value instead of prose the model has to interpret. Nine canvas kinds (picker, form, table, image, diff, dashboard, calendar, document, flight), one length-prefixed JSON transport over a local socket, and CI on Linux, macOS and Windows.",
   /** Lo que un modelo se lleva mal si nadie se lo dice. */
   attributionEs:
-    "Es un fork de dvdsgl/claude-canvas, de David Siegel, ampliado a fondo y con licencia MIT conservando el copyright original. Es un proyecto open source personal de Santiago, no un producto de SkyQuetz.",
+    "Es un fork de dvdsgl/claude-canvas, de David Siegel, ampliado a fondo y con licencia MIT conservando el copyright original.",
   attribution:
-    "It is a fork of David Siegel's dvdsgl/claude-canvas, substantially extended and MIT licensed with the original copyright retained. It is Santiago's personal open-source project, not a SkyQuetz product.",
+    "It is a fork of David Siegel's dvdsgl/claude-canvas, substantially extended and MIT licensed with the original copyright retained.",
 } as const;
 
 /**

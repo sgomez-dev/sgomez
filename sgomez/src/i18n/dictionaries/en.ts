@@ -129,7 +129,12 @@ const en: Dictionary = {
     cv: "Download CV",
   },
   contact: {
-    emailLabel: "Or write to me directly",
+    whatsapp: {
+      label: "Message me on WhatsApp",
+      message: "Hi Santiago, I saw your website and I'd like to tell you about something.",
+    },
+    byEmail: "Or by email, with the message started",
+    emailLabel: "My email",
     profiles: "Profiles",
     intent: {
       freelance: {
@@ -154,7 +159,7 @@ const en: Dictionary = {
   },
   figures: {
     years: "{n} years building software",
-    projects: "{n} projects in production",
+    projects: "{n} projects built",
     certs: "{n} certifications",
   },
   recommendations: {

@@ -392,12 +392,12 @@
 [data-hero-loop="live"] ~ [data-motion="glass"] [data-glass-body] { opacity: 0; transition: opacity 500ms var(--mo-ease-out) 150ms; }
 
 /* Nombre escrito con luz (E3). El texto del h1 es el LCP: no se toca. La luz es un
-   pseudo-elemento decorativo del h1 en multiply: blanco fuera de la banda (no cambia nada),
-   --light-1 y --light-2 dentro (tiñe solo las letras, también las del serif al pasar). Nada se
+   pseudo-elemento decorativo del h1 en lighten: transparente fuera de la banda y --light-1 y --light-2
+   dentro, que solo se ven sobre la tinta. Con multiply teñía el papel y dejaba un rectángulo sucio sobre el nombre. Nada se
    posiciona dentro del h1: partiría el titular en candidatos de LCP más pequeños que el retrato.
    El h1 es su propio grupo de mezcla (isolation + el fondo de la página): Safari, al componer el h1 en una
    capa aparte, mezclaba la luz contra transparente y la pintaba como una caja blanca. Con el grupo explícito
-   el multiply sale igual en todos los navegadores. Y la capa se apaga al terminar, para que un navegador que
+   la mezcla sale igual en todos los navegadores. Y la capa se apaga al terminar, para que un navegador que
    aun así no mezcle nunca deje la caja puesta. Una vez, 2,2 s. */
 /* De 93 % a 7 %: la banda empieza tocando el borde izquierdo y acaba saliendo por el derecho, sin tenir
    nada ni antes ni despues, y casi todo el tiempo es barrido visible (con 100 % a 0 % y la curva de
@@ -427,8 +427,9 @@
     /* 1 px hacia dentro: en el borde (posición fraccionaria) la capa cubría el fondo a medias y dejaba una línea gris. */
     inset: 1px;
     pointer-events: none;
-    mix-blend-mode: multiply;
-    background: linear-gradient(100deg, #fff 0 38%, var(--light-1) 46%, var(--light-2) 50%, var(--light-1) 54%, #fff 62% 100%);
+    /* lighten: gana el canal más claro. Sobre el papel (claro) la banda no cambia nada; sobre la tinta, la tiñe. */
+    mix-blend-mode: lighten;
+    background: linear-gradient(100deg, transparent 0 38%, var(--light-1) 46%, var(--light-2) 50%, var(--light-1) 54%, transparent 62% 100%);
     background-size: 300% 100%;
     background-position: 93% 0;
     animation:

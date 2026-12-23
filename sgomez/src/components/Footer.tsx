@@ -1,3 +1,4 @@
+import { liveUrl } from "@/lib/content/live";
 import Link from "next/link";
 import { getDictionary } from "@/i18n";
 import { localizedPath, type Lang } from "@/i18n/languages";
@@ -20,7 +21,7 @@ export default function Footer({ lang }: { lang: Lang }) {
     { href: "/openapi.json", label: "OpenAPI" },
     { href: "https://skills.sgomez.dev", label: d.nav.skills },
     { href: "https://blog.sgomez.dev", label: d.nav.blog },
-  ];
+  ].filter((l) => l.href.startsWith("/") || liveUrl(l.href) === l.href);
 
   return (
     <footer className="bg-[color:var(--bg)] pt-12 pb-[calc(3rem+var(--safe-bottom))]">

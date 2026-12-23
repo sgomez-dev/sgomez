@@ -4,6 +4,7 @@ import { getDictionary } from "@/i18n";
 import type { Lang } from "@/i18n/languages";
 import { CLAUDE_CANVAS } from "@/app/seo";
 import { getProjects } from "@/lib/api/data";
+import { liveUrl } from "@/lib/content/live";
 import { Container } from "@/components/ui/Container";
 import { Display } from "@/components/ui/Display";
 import { Eyebrow } from "@/components/ui/Eyebrow";
@@ -12,10 +13,14 @@ import { BuildTrace } from "@/components/motion/BuildTrace";
 
 const SKILLS_URL = "https://skills.sgomez.dev";
 const NUDAUI_URL = "https://nudaui.dev";
+const NUDAUI_REPO = "sgomez-dev/NudaUI";
 const CANVAS_REPO = "sgomez-dev/claude-canvas";
 
 /** Atribución de Claude Canvas, completa y sin abreviar; cada idioma usa su constante de seo.ts. */
 const attribution = (lang: Lang) => (lang === "en" ? CLAUDE_CANVAS.attribution : CLAUDE_CANVAS.attributionEs);
+
+/** El enlace a la web propia, solo si hoy abre (el repositorio va siempre al lado). */
+const own = (url: string, label: string) => (liveUrl(url) === url ? [{ href: url, label }] : []);
 
 function Links({ links }: { links: { href: string; label: string }[] }) {
   return (
@@ -45,7 +50,7 @@ export default function OpenSource({ lang }: { lang: Lang }) {
       name: "NudaUI",
       desc: nudaui?.description ?? "",
       note: null as string | null,
-      links: [{ href: NUDAUI_URL, label: "nudaui.dev" }],
+      links: [...own(NUDAUI_URL, "nudaui.dev"), { href: `https://github.com/${NUDAUI_REPO}`, label: NUDAUI_REPO }],
     },
     {
       key: "claude-canvas",
@@ -53,7 +58,7 @@ export default function OpenSource({ lang }: { lang: Lang }) {
       desc: lang === "en" ? CLAUDE_CANVAS.descriptionEn : CLAUDE_CANVAS.description,
       note: attribution(lang),
       links: [
-        { href: CLAUDE_CANVAS.url, label: "claude-canvas.sgomez.dev" },
+        ...own(CLAUDE_CANVAS.url, "claude-canvas.sgomez.dev"),
         { href: CLAUDE_CANVAS.repo, label: CANVAS_REPO },
       ],
     },

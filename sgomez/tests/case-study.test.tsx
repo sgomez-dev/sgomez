@@ -1,3 +1,4 @@
+import { liveUrl } from "@/lib/content/live";
 import { describe, expect, it } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import CaseStudy from "@/chapters/CaseStudy";
@@ -228,8 +229,10 @@ describe("la página del caso", () => {
       for (const text of [study.problem, study.role, study.outcome]) expect(html).toContain(hardPercent(text).replace(/'/g, "&#x27;"));
       expect(html).toContain('<time dateTime="2026-10-02">');
       expect(html).toMatch(/<time[^>]*>[^<]*2026[^<]*<\/time>/);
-      expect(html).toContain(`href="https://claude-canvas.sgomez.dev"`);
-      expect(html).toContain(`>${d.source}</a>`);
+      expect(html).toContain(`href="https://github.com/sgomez-dev/claude-canvas"`);
+      // «Fuente» solo si la web del proyecto abre hoy; el repositorio va siempre.
+      expect(html.includes(`>${d.source}</a>`)).toBe(liveUrl(study.url) === study.url);
+      expect(html).toContain(`>${d.repo}</a>`);
       expect(html).toContain('application/ld+json');
       expect(html).toContain(`href="${study.path}.md"`);
     });
@@ -261,7 +264,7 @@ describe("la ficha de la home enlaza al caso sin anidar enlaces", () => {
         // enlace interno visible, aparte de la ficha externa
         expect(html).toContain(`data-case-link="${study.slug}"`);
         expect(html).toContain(`href="${study.path}"`);
-        expect(html).toContain(`href="${study.url}"`);
+        expect(html).toContain(`href="${liveUrl(study.url)}"`);
       }
       expect(html).not.toMatch(/<a [^>]*>(?:(?!<\/a>)[\s\S])*<a /);
       // un proyecto sin caso no recibe enlace

@@ -32,7 +32,7 @@ export type ProjectContent = {
 export const hero = {
   name: 'Santiago Gómez de la Torre Romero',
   title: { es: 'Full-Stack Engineer | AI/LLM en producción | Creador de NudaUI', en: 'Full-Stack Engineer | AI/LLM in production | Creator of NudaUI' },
-  subtitle: { es: 'Cofundador y CTO de Forgia. Full-stack engineer que lleva la IA a producción, no a demos. Creador de NudaUI y de una búsqueda semántica en vivo sobre su catálogo.', en: 'Co-founder & CTO of Forgia. Full-stack engineer who takes AI to production, not to demos. Creator of NudaUI and of a live semantic search over its catalog.' },
+  subtitle: { es: 'Cofundador y CTO de Forgia. Full-stack engineer que lleva la IA a producción, no a demos. Creador de NudaUI y de una búsqueda semántica sobre su catálogo.', en: 'Co-founder & CTO of Forgia. Full-stack engineer who takes AI to production, not to demos. Creator of NudaUI and of a semantic search over its catalog.' },
 }
 
 export const about = {
@@ -246,8 +246,8 @@ export const projects: ProjectContent[] = [
       en: `I built the full RAG pipeline without RAG frameworks, with Voyage embeddings, hand-written cosine similarity, a FastAPI service deployed on Vercel and my own golden set of 45 queries across 15 categories, labelled by hand, to measure every change.`,
     },
     outcome: {
-      es: `Añadir el CSS de cada componente al embedding subió el hit@1 del 66,7 % al 80 %, el hit@5 al 95,6 % y el recall@5 del 54,9 % al 59,4 %. La medición también mostró un retroceso en los efectos de texto, del 100 % al 67 %, que queda documentado. Está en vivo en nudaui.dev.`,
-      en: `Adding each component's CSS to its embedding raised hit@1 from 66.7% to 80%, hit@5 to 95.6% and recall@5 from 54.9% to 59.4%. The measurement also showed a drop in text effects, from 100% to 67%, which is documented. It is live on nudaui.dev.`,
+      es: `Añadir el CSS de cada componente al embedding subió el hit@1 del 66,7 % al 80 %, el hit@5 al 95,6 % y el recall@5 del 54,9 % al 59,4 %. La medición también mostró un retroceso en los efectos de texto, del 100 % al 67 %, que queda documentado.`,
+      en: `Adding each component's CSS to its embedding raised hit@1 from 66.7% to 80%, hit@5 to 95.6% and recall@5 from 54.9% to 59.4%. The measurement also showed a drop in text effects, from 100% to 67%, which is documented.`,
     },
     updated: '2026-10-02',
     repo: 'https://github.com/sgomez-dev/nudaui-rag',

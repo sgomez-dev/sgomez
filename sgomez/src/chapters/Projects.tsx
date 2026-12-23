@@ -11,6 +11,7 @@ import { Section } from "@/components/ui/Section";
 import ProjectReel from "@/components/ProjectReel";
 import { hasReel } from "@/lib/reels";
 import { hardPercent, t } from "@/lib/content/localized";
+import { liveUrl } from "@/lib/content/live";
 
 const FEATURED = 3;
 
@@ -35,13 +36,14 @@ export default function Projects({ lang }: { lang: Lang }) {
             const featured = i < FEATURED;
             const study = cases.get(p.slug);
             const reel = featured && hasReel(p.slug);
+            const href = liveUrl(p.url);
+            // Sin sitio público al que ir, la ficha se lee igual pero no es un enlace.
+            const Card = href ? "a" : "div";
             return (
               <li key={p.slug} data-motion="tile" data-index={i} className={`flex min-w-0 flex-col gap-1 ${featured ? "lg:col-span-2" : ""}`}>
-                <a
-                  href={p.url}
-                  target="_blank"
-                  rel="noopener"
-                  className={`group flex min-h-11 flex-1 flex-col gap-4 neu neu-press p-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--light-1)] sm:p-5 ${featured ? "lg:flex-row" : ""}`}
+                <Card
+                  {...(href ? { href, target: "_blank", rel: "noopener" } : {})}
+                  className={`group flex min-h-11 flex-1 flex-col gap-4 neu ${href ? "neu-press" : ""} p-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--light-1)] sm:p-5 ${featured ? "lg:flex-row" : ""}`}
                 >
                   {featured ? (
                     <div className={`flex flex-col neu-in rounded-[calc(var(--radius)-2px)] p-2 ${reel ? "lg:w-[40%]" : "lg:w-[34%]"} lg:shrink-0 lg:self-start`}>
@@ -72,9 +74,9 @@ export default function Projects({ lang }: { lang: Lang }) {
                       <span className="min-w-0 [overflow-wrap:anywhere]">
                         {p.title}
                         {/* WCAG 2.5.3: el nombre accesible debe contener el texto visible, así que no se usa aria-label; la acción va como texto solo para lectores. */}
-                        <span className="sr-only">. {d.projects.open}</span>
+                        {href ? <span className="sr-only">. {d.projects.open}</span> : null}
                       </span>
-                      <span aria-hidden="true" className="shrink-0 text-[color:var(--text-2)] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5">↗</span>
+                      {href ? <span aria-hidden="true" className="shrink-0 text-[color:var(--text-2)] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5">↗</span> : null}
                     </h3>
                     <p className="flex-1 text-[length:var(--step-0)] leading-[1.6] text-[color:var(--text-2)]">{hardPercent(content[i]?.short ? t(content[i].short, lang) : p.description)}</p>
                     {featured && !reel ? null : (
@@ -87,7 +89,7 @@ export default function Projects({ lang }: { lang: Lang }) {
                       </ul>
                     )}
                   </div>
-                </a>
+                </Card>
                 {study ? (
                   <Link
                     prefetch={false}

@@ -4,6 +4,7 @@ import type { Lang } from "@/i18n/languages";
 import { contactLinks } from "@/app/content";
 import { IDENTITY } from "@/app/seo";
 import { contactMailto, type ContactIntent } from "@/lib/contact/mailto";
+import { contactWhatsapp } from "@/lib/contact/whatsapp";
 import { Container } from "@/components/ui/Container";
 import { Display } from "@/components/ui/Display";
 import { Eyebrow } from "@/components/ui/Eyebrow";
@@ -19,7 +20,7 @@ const focus =
 const linkClass = `inline-flex min-h-11 items-center gap-1.5 text-[length:var(--step-0)] font-medium text-[color:var(--light-2)] underline-offset-4 hover:underline ${focus}`;
 
 /**
- * Capítulo 09. Cierre: tres intenciones que abren el correo ya redactado, el
+ * Capítulo 09. Cierre: WhatsApp como vía principal (igual que links.sgomez.dev), tres intenciones que abren el correo ya redactado, el
  * correo en texto plano, los perfiles que están en `IDENTITY.sameAs` (Facebook
  * sigue en los datos pero no se muestra). El CV cuelga de la intención de empleo. El cristal es decoración.
  */
@@ -42,7 +43,17 @@ export default function Contact({ lang }: { lang: Lang }) {
               motion="text-reveal"
               className="mt-4"
             />
-            <ul className="mt-10 grid list-none gap-3 sm:grid-cols-3 sm:gap-4 lg:mt-14">
+            <a
+              href={contactWhatsapp(lang)}
+              target="_blank"
+              rel="noopener"
+              className={`mt-8 inline-flex min-h-12 items-center gap-2 rounded-full bg-[color:var(--text)] px-6 text-[length:var(--step-0)] font-semibold text-[color:var(--bg)] transition-transform hover:-translate-y-0.5 lg:mt-10 ${focus}`}
+            >
+              {d.contact.whatsapp.label}
+              <span aria-hidden="true">↗</span>
+            </a>
+            <p className="mt-10 text-[length:var(--step--1)] uppercase tracking-[0.14em] text-[color:var(--text-2)]">{d.contact.byEmail}</p>
+            <ul className="mt-4 grid list-none gap-3 sm:grid-cols-3 sm:gap-4">
               {INTENTS.map((intent, index) => {
                 const c = d.contact.intent[intent];
                 return (
