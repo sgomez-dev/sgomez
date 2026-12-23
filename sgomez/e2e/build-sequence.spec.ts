@@ -94,7 +94,8 @@ test.describe("capítulo 03, secuencia de las seis losas", () => {
         const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
         const at = async (y: number) => {
           window.scrollTo({ top: y, behavior: "instant" });
-          await sleep(70);
+          // Margen para decodificar en la máquina de CI, más lenta: aquí se mide la memoria, no la velocidad.
+          await sleep(200);
           const f = document.querySelector<HTMLCanvasElement>("[data-sequence-id=build] canvas")?.dataset.frame;
           if (f) frames.add(f);
         };
