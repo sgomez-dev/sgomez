@@ -27,6 +27,8 @@ const nextConfig: NextConfig = {
   // Imagen Docker de forgia-prod (Dockerfile): servidor Node autocontenido. El build de Cloudflare no la define.
   output: process.env.NEXT_OUTPUT === "standalone" ? "standalone" : undefined,
   images: {
+    // AVIF primero: el retrato del hero (el LCP) pesa bastante menos que en WebP.
+    formats: ["image/avif", "image/webp"],
     // Las portadas del blog viven en el almacenamiento de Supabase. Se listan solo
     // ellas para que el optimizador no sea un proxy abierto: el servidor las
     // descarga y las sirve desde este dominio, así que el navegador no pide nada
