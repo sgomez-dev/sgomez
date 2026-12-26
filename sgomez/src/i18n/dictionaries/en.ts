@@ -53,11 +53,6 @@ const en: Dictionary = {
       heading: "Code I share, and that others already rely on",
       skillsDesc: "A collection of commands and skills for Claude Code, with the full catalogue to browse on the web.",
     },
-    skyquetz: {
-      eyebrow: "Skyquetz",
-      heading: "My own product, from idea to users",
-      products: "In-house products",
-    },
     forgia: {
       eyebrow: "Forgia · Co-founder & CTO",
       heading: "Every lead comes in cold",
@@ -208,11 +203,11 @@ const en: Dictionary = {
   contactFaq: {
     availability: {
       q: "Is Santiago available for new projects?",
-      a: "Yes. He is open to freelance work and selected collaborations on AI/LLM and full-stack projects. If a commission needs a team, a contract and continuity, the natural route is SkyQuetz Consulting, the consultancy he co-founded.",
+      a: "Yes. He is open to freelance work and selected collaborations on AI/LLM and full-stack projects. If what you need is AI agents for WhatsApp, the natural route is Forgia, the company he co-founded.",
     },
     engagement: {
       q: "Does he take freelance work, or only employment?",
-      a: "He currently works for himself on Forgia and SkyQuetz Consulting, the two companies he co-founded, and is open to freelance work and selected collaborations. Commissions that need a team, a contract and continuity go through SkyQuetz Consulting, the custom software consultancy he co-founded.",
+      a: "Today he is dedicated to Forgia, the company he co-founded and where he is the CTO, and is open to freelance work and selected collaborations.",
     },
     timezone: {
       q: "Which time zone does he work in, and in which languages?",

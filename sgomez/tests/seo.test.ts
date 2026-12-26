@@ -7,7 +7,7 @@ import SiteMap from "@/chapters/lost/SiteMap";
 import { notFoundMarkdown, markdownForPath } from "@/lib/markdown/documents";
 import { machineHref } from "@/lib/routing/pages";
 import { MACHINE_ROUTES, absolute } from "@/lib/site";
-import { HOME_FAQ, IDENTITY, IDENTITY_TEXT, SKYQUETZ, personGraph } from "@/app/seo";
+import { HOME_FAQ, IDENTITY, IDENTITY_TEXT, personGraph } from "@/app/seo";
 import { projects } from "@/app/content";
 import manifest from "@/app/manifest";
 import { openApiDocument } from "@/lib/api/openapi";
@@ -60,14 +60,14 @@ describe("un solo grafo por página y por idioma, sin español en el inglés", (
   it("la persona en inglés usa la descripción y el cargo ingleses", () => {
     const person = home("en")["@graph"].find((n) => n["@type"] === "Person")!;
     expect(person.description).toBe(IDENTITY_TEXT.description.en);
-    expect(person.jobTitle).toContain("Co-founder of SkyQuetz Consulting");
+    expect(person.jobTitle).toContain("Co-founder & CTO of Forgia");
     expect(JSON.stringify(person.jobTitle)).not.toContain("Cofundador");
     expect(person.knowsLanguage).toEqual(["es", "en"]);
   });
   it("la persona en español conserva la descripción y el cargo españoles", () => {
     const person = home("es")["@graph"].find((n) => n["@type"] === "Person")!;
     expect(person.description).toBe(IDENTITY.description);
-    expect(person.jobTitle).toContain("Cofundador de SkyQuetz Consulting");
+    expect(person.jobTitle).toContain("Cofundador y CTO de Forgia");
   });
   it("el grafo inglés no arrastra la descripción española de la empresa ni del FAQ", () => {
     const text = JSON.stringify(home("en"));
@@ -78,7 +78,7 @@ describe("un solo grafo por página y por idioma, sin español en el inglés", (
   it("personGraph() sin argumentos es la home española, con las mismas entidades", () => {
     const ids = (personGraph()["@graph"] as Record<string, unknown>[]).map((n) => n["@id"]);
     expect(ids).toContain("https://sgomez.dev/#person");
-    expect(ids).toContain("https://sgomez.dev/#skyquetz-org");
+    expect(ids).toContain("https://sgomez.dev/#forgia-org");
     expect(ids).toContain("https://sgomez.dev/#claude-canvas");
   });
 });
@@ -93,7 +93,6 @@ describe("FAQ de /contact", () => {
       expect(all).toMatch(/CET\/CEST/);
       expect(all).toMatch(/Forgia/);
       expect(all).not.toMatch(/Evenbytes/);
-      expect(all).toMatch(/SkyQuetz/);
     }
   });
 });
@@ -233,8 +232,6 @@ describe("/en/llms.txt y /en/agents.md no arrastran español", () => {
       expect(text).not.toContain("¿");
       for (const project of projects) expect(text).not.toContain(project.desc.es);
     }
-    expect(llmsTxt("en")).not.toContain(SKYQUETZ.synentria.description);
-    expect(llmsTxt("en")).not.toContain(SKYQUETZ.packatrack.description);
   });
   it("el FAQ de llms.txt sale de la misma fuente que el del JSON-LD", () => {
     for (const lang of LANGS) for (const { q, a } of HOME_FAQ[lang]) {
@@ -280,7 +277,7 @@ describe("robots.txt: Content-Signal en cada grupo de IA", () => {
   });
 });
 
-describe("Forgia antes que SkyQuetz", () => {
+describe("Forgia es la única empresa", () => {
   for (const lang of LANGS) {
     it(`${lang}: el breadcrumb de la home sigue el orden de los capítulos`, () => {
       const g = pageGraph({ lang, path: "/", title: "t", description: "d", type: "ProfilePage" }) as { "@graph": { "@type": string; itemListElement?: { position: number; item: string }[] }[] };
@@ -289,20 +286,15 @@ describe("Forgia antes que SkyQuetz", () => {
       // Forgia va justo después de la portada: es el primer capítulo de la home y la primera miga tras «Inicio».
       expect(pos("#forgia")).toBe(2);
       expect(pos("#forgia")).toBeLessThan(pos("#work"));
-      // SkyQuetz no se pinta en la home: su ancla no puede estar en el breadcrumb.
-      expect(items.some((i) => i.item.endsWith("#skyquetz"))).toBe(false);
     });
-    it(`${lang}: llms.txt y llms-full.txt cuentan Forgia antes que SkyQuetz`, () => {
-      const short = llmsTxt(lang);
-      expect(short.indexOf("## Co-founder: Forgia")).toBeLessThan(short.indexOf("## Co-founder: SkyQuetz Consulting"));
-      expect(short.indexOf("- [Forgia](")).toBeLessThan(short.indexOf("- [SkyQuetz Consulting]("));
-      const full = llmsFullTxt(lang);
-      expect(full.indexOf("https://forgia.es")).toBeLessThan(full.indexOf("https://skyquetz.com"));
+    it(`${lang}: ni SkyQuetz ni GDG en el grafo, los ficheros para máquinas ni la API`, () => {
+      const all = [JSON.stringify(personGraph(lang)), llmsTxt(lang), llmsFullTxt(lang), agentsMd(lang), JSON.stringify(getDictionary(lang))].join("\n");
+      expect(all).not.toMatch(/skyquetz|synentria|packatrack|\bGDG\b|Google Developer/i);
+      expect(llmsTxt(lang)).toContain("## Co-founder: Forgia");
     });
   }
-  it("la home pinta #forgia y no pinta el capítulo de SkyQuetz", () => {
+  it("la home pinta #forgia", () => {
     const src = fs.readFileSync("src/app/[lang]/page.tsx", "utf8");
     expect(src).toContain("<Forgia ");
-    expect(src).not.toContain("<SkyQuetz ");
   });
 });

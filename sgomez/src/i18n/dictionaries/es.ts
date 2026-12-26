@@ -51,11 +51,6 @@ const es = {
       heading: "Código que comparto y que otros ya usan",
       skillsDesc: "Colección de comandos y skills para Claude Code, con el catálogo completo para explorar en la web.",
     },
-    skyquetz: {
-      eyebrow: "Skyquetz",
-      heading: "Mi propio producto, de la idea a los usuarios",
-      products: "Productos propios",
-    },
     forgia: {
       eyebrow: "Forgia · Cofundador y CTO",
       heading: "Cada lead entra frío",
@@ -207,11 +202,11 @@ const es = {
   contactFaq: {
     availability: {
       q: "¿Está Santiago disponible para nuevos proyectos?",
-      a: "Sí. Está abierto a freelance y a colaboraciones seleccionadas de IA/LLM y full-stack. Si el encargo requiere equipo, contrato y continuidad, lo natural es canalizarlo por SkyQuetz Consulting, la consultora que cofundó.",
+      a: "Sí. Está abierto a freelance y a colaboraciones seleccionadas de IA/LLM y full-stack. Si lo que necesitas son agentes de IA para WhatsApp, lo natural es hacerlo a través de Forgia, la empresa que cofundó.",
     },
     engagement: {
       q: "¿Trabaja como freelance o solo por cuenta ajena?",
-      a: "Hoy trabaja por su cuenta en Forgia y SkyQuetz Consulting, las dos empresas que cofundó, y está abierto a freelance y a colaboraciones seleccionadas. Los encargos que necesitan un equipo, un contrato y continuidad se canalizan por SkyQuetz Consulting, la consultora de software a medida que cofundó.",
+      a: "Hoy se dedica a Forgia, la empresa que cofundó y de la que es CTO, y está abierto a freelance y a colaboraciones seleccionadas.",
     },
     timezone: {
       q: "¿En qué zona horaria trabaja y en qué idiomas?",

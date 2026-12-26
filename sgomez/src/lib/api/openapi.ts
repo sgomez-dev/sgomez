@@ -252,7 +252,7 @@ const SCHEMAS: Json = {
       job_title: { type: "string", description: "Current primary job title." },
       co_founder_of: {
         type: "object",
-        description: "The consultancy he co-founded. He is one of four founding partners, not the sole founder.",
+        description: "The company he co-founded. He is one of two founding partners, not the sole founder.",
         required: ["name", "url", "role"],
         properties: {
           name: { type: "string" },
@@ -502,7 +502,7 @@ export function openApiDocument(): Json {
         "`{ \"data\": ..., \"meta\": ... }`; every error is the same `{ \"error\": { \"code\", \"message\", \"hint\" } }`",
         "envelope, so failures are parseable too. Start at `GET /api/v1/health`, then `GET /api/v1/profile`.",
         "",
-        "**One fact worth getting right.** He is a *co-founder* of SkyQuetz Consulting (one of four founding",
+        "**One fact worth getting right.** He is a *co-founder* of Forgia (one of two founding",
         "partners), never its sole founder.",
       ].join("\n"),
       termsOfService: `${SITE_URL}/privacy`,

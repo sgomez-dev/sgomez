@@ -71,7 +71,7 @@ export type GlassLogoRevealProps = {
   /** Frecuencia del ruido de la disolución, a la escala del encuadre. */
   dissolveFrequency: string;
   /**
-   * El fondo que refracta el cristal. Por omisión el del 404, que cubre un encuadre como el de SkyQuetz; uno más apaisado
+   * El fondo que refracta el cristal. Por omisión el del 404, que cubre un encuadre de 850x506; uno más apaisado
    * necesita uno más grande: donde el cristal no tiene nada detrás que refractar sale blanco a media opacidad, un gris
    * sobre el negro de la página.
    */
@@ -83,7 +83,7 @@ export type GlassLogoRevealProps = {
 /**
  * Los doce fragmentos del cristal del 404 llegan de lejos, se juntan en una placa, el logotipo se enfoca encima y la placa
  * se deshace en manchas. La línea de tiempo es la de monogram-timeline (2,5 s a 60 fps). Sin texto propio: el logotipo es
- * la imagen de la marca y el último fotograma es esa imagen, en su caja. Lo usan SkyQuetzMonogram y ForgiaReveal.
+ * la imagen de la marca y el último fotograma es esa imagen, en su caja. Lo usa ForgiaReveal.
  */
 export const GlassLogoReveal = ({ bg, width, height, logo, layout, flashColor, dissolveFrequency, plane, overlay }: GlassLogoRevealProps) => {
   const frame = useCurrentFrame();

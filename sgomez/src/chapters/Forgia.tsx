@@ -74,7 +74,7 @@ export default function Forgia({ lang }: { lang: Lang }) {
               aria-label={`${forgia.name}, ${forgia.cta}`}
               className="inline-flex min-h-11 self-start rounded-[var(--radius)] py-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--light-1)]"
             >
-              {/* Con movimiento, el logotipo se forma con cristal una vez al entrar (MonogramReveal, como el de SkyQuetz). */}
+              {/* Con movimiento, el logotipo se forma con cristal una vez al entrar (MonogramReveal). */}
               <MonogramReveal>
                 {/* eslint-disable-next-line @next/next/no-img-element -- SVG estático de 1,6 KB: sin optimizador ni JS de cliente */}
                 <img src={forgia.logo} alt={t(forgia.logoAlt, lang)} width={4945} height={728} decoding="async" data-reveal="forgia" className="h-9 w-auto sm:h-12" />
@@ -87,7 +87,7 @@ export default function Forgia({ lang }: { lang: Lang }) {
               </MonogramReveal>
             </a>
             <p data-motion="lede" className="text-[length:var(--step-0)] leading-[1.65] text-[color:var(--text-2)]">{t(forgia.desc, lang)}</p>
-            {/* Su parte es la frase que se enciende palabra a palabra, como en SkyQuetz. */}
+            {/* Su parte es la frase que se enciende palabra a palabra. */}
             <p data-motion="word-reveal" style={wordRevealStyle(t(forgia.myPart, lang))} className="text-[length:var(--step-0)] leading-[1.65] text-[color:var(--text)]">
               <WordReveal text={t(forgia.myPart, lang)} />
             </p>

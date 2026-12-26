@@ -21,12 +21,12 @@ const HOME_META = {
   es: {
     title: `${IDENTITY.name} · Cofundador y CTO de Forgia, Full-Stack Engineer de IA`,
     description:
-      'Cofundador y CTO de Forgia (agentes de IA para WhatsApp) y full-stack engineer que lleva la IA y los LLM a producción. Cofundador de SkyQuetz Consulting, creador de NudaUI (más de 1.500 componentes) y de una búsqueda semántica (RAG) en vivo. React, Next.js, Node.js, Python, Google Cloud.',
+      'Cofundador y CTO de Forgia (agentes de IA para WhatsApp) y full-stack engineer que lleva la IA y los LLM a producción. Creador de NudaUI (más de 1.500 componentes) y de una búsqueda semántica (RAG) en vivo. React, Next.js, Node.js, Python, Google Cloud.',
   },
   en: {
     title: `${IDENTITY.name} · Co-founder & CTO of Forgia, Full-Stack AI Engineer`,
     description:
-      'Co-founder & CTO of Forgia (AI agents for WhatsApp) and full-stack engineer shipping AI/LLM features to production. Co-founder of SkyQuetz Consulting, creator of NudaUI (more than 1,500 components) and a live semantic search (RAG). React, Next.js, Node.js, Python, Google Cloud.',
+      'Co-founder & CTO of Forgia (AI agents for WhatsApp) and full-stack engineer shipping AI/LLM features to production. Creator of NudaUI (more than 1,500 components) and a live semantic search (RAG). React, Next.js, Node.js, Python, Google Cloud.',
   },
 } as const
 

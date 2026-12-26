@@ -58,8 +58,8 @@ function buildAbout(lang: Lang): StaticPage {
       "About · Santiago Gómez de la Torre Romero | sgomez.dev",
     ),
     description: x(
-      "Santiago Gómez de la Torre Romero es cofundador y CTO de Forgia, full-stack engineer, cofundador de SkyQuetz Consulting, creador de NudaUI y organizador de GDG Santander. Aquí se cuentan su trayectoria, su formación y en qué trabaja hoy.",
-      "Santiago Gómez de la Torre Romero is the co-founder & CTO of Forgia, a full-stack engineer, co-founder of SkyQuetz Consulting, creator of NudaUI and organizer of GDG Santander. This page covers his career, his education and what he works on today.",
+      "Santiago Gómez de la Torre Romero es cofundador y CTO de Forgia, full-stack engineer y creador de NudaUI. Aquí se cuentan su trayectoria, su formación y en qué trabaja hoy.",
+      "Santiago Gómez de la Torre Romero is the co-founder & CTO of Forgia, a full-stack engineer and the creator of NudaUI. This page covers his career, his education and what he works on today.",
     ),
     lead: x(
       "Cofundador y CTO de Forgia. Full-stack engineer en Cantabria, España, que lleva la IA a producción, no a demos, y creador de NudaUI.",
@@ -114,8 +114,8 @@ function buildAbout(lang: Lang): StaticPage {
           {
             kind: "paragraph",
             text: x(
-              "Y cuando no construyo para clientes, construyo para la comunidad. Soy el creador y único mantenedor de NudaUI, una librería open-source con más de 1.500 componentes UI copy-paste en 81 categorías que funcionan en cualquier framework, y de sgomez-cli, una herramienta publicada en npm para arrancar proyectos full-stack en un solo comando. Además organizo eventos con GDG Santander y he competido en Hack2Progress.",
-              "And when I'm not building for clients, I build for the community. I am the creator and sole maintainer of NudaUI, an open-source library with more than 1,500 copy-paste UI components in 81 categories that work in any framework, and of sgomez-cli, a tool published on npm to start full-stack projects with a single command. I also organize events with GDG Santander and have competed in Hack2Progress.",
+              "Y cuando no construyo para clientes, construyo para la comunidad. Soy el creador y único mantenedor de NudaUI, una librería open-source con más de 1.500 componentes UI copy-paste en 81 categorías que funcionan en cualquier framework, y de sgomez-cli, una herramienta publicada en npm para arrancar proyectos full-stack en un solo comando. También he competido en Hack2Progress.",
+              "And when I'm not building for clients, I build for the community. I am the creator and sole maintainer of NudaUI, an open-source library with more than 1,500 copy-paste UI components in 81 categories that work in any framework, and of sgomez-cli, a tool published on npm to start full-stack projects with a single command. I have also competed in Hack2Progress.",
             ),
           },
           {
@@ -153,10 +153,6 @@ function buildAbout(lang: Lang): StaticPage {
               x(
                 "Formación: Grado en Ingeniería Informática, Universidad Europea del Atlántico (desde 2021).",
                 "Education: Bachelor's degree in Computer Engineering, Universidad Europea del Atlántico (since 2021).",
-              ),
-              x(
-                "Comunidad: organizador de Google Developer Group (GDG) Santander.",
-                "Community: organizer of Google Developer Group (GDG) Santander.",
               ),
               x(
                 "Ubicación: Santander, Cantabria, España. Trabajo en remoto.",
@@ -273,10 +269,6 @@ function buildContact(lang: Lang): StaticPage {
               x(
                 "NudaUI: dudas, propuestas o errores de la librería. También valen los issues del repositorio.",
                 "NudaUI: questions, proposals or bugs in the library. Issues on the repository work too.",
-              ),
-              x(
-                "Charlas y eventos de la comunidad, a través de GDG Santander.",
-                "Community talks and events, through GDG Santander.",
               ),
             ],
           },

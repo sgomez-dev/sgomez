@@ -6,7 +6,7 @@ import { useLazyMedia } from "@/motion/media/arm";
 type State = "poster" | "playing" | "done" | "off";
 
 /**
- * El logotipo de SkyQuetz (children, la `<img>` del servidor) y, con movimiento permitido, un vídeo que lo forma una sola vez
+ * El logotipo de Forgia (children, la `<img>` del servidor) y, con movimiento permitido, un vídeo que lo forma una sola vez
  * al entrar en pantalla. El vídeo acaba en el mismo logotipo, así que al terminar se devuelve el relevo a la `<img>` sin salto.
  * Sin JS, con movimiento reducido o con Save-Data solo existe la `<img>` y no se descarga ningún vídeo.
  *

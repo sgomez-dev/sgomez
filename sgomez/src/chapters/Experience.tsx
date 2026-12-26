@@ -15,10 +15,7 @@ import { Section } from "@/components/ui/Section";
  */
 export default function Experience({ lang }: { lang: Lang }) {
   const d = getDictionary(lang);
-  // Las entradas con `onPage: false` siguen en la API y en el grafo, pero no se pintan aquí.
-  const entries = getExperience(lang)
-    .map((e, i) => ({ ...e, summary: experience[i].summary }))
-    .filter((_, i) => experience[i].onPage !== false);
+  const entries = getExperience(lang).map((e, i) => ({ ...e, summary: experience[i].summary }));
   return (
     <Section id="experience" labelledBy="experience-h" dataAttrs={{ "data-pin": "" }} style={{ "--n": entries.length } as CSSProperties}>
       <div data-pin-stage="" className="flex flex-col justify-center">
