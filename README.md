@@ -1,6 +1,6 @@
 # sgomez.dev
 
-Portfolio personal de **Santiago Gómez de la Torre Romero**, Full-Stack Engineer y cofundador de [Forgia](https://forgia.es) y de [SkyQuetz Consulting](https://skyquetz.com) (Santander, España).
+Portfolio personal de **Santiago Gómez de la Torre Romero**, Full-Stack Engineer y cofundador y CTO de [Forgia](https://forgia.es) (Santander, España).
 
 > Una web que cuenta quién soy y que también se puede leer sin ojos: la misma información sale en HTML para una persona y en markdown, JSON y OpenAPI para un agente.
 
@@ -50,7 +50,7 @@ sgomez/
 
 ### Capítulos
 
-La home compone nueve capítulos, en este orden: `Hero`, `Forgia`, `About`, `Build`, `Experience`, `Projects`, `OpenSource`, `Proof` (recomendaciones, certificaciones, formación y últimas entradas del blog) y `Contact`. Cada uno es un componente de servidor en `src/chapters/`. `SkyQuetz` existe pero no se pinta: la empresa solo aparece en la metadata (JSON-LD, llms.txt, API). Todo el texto está en el HTML del servidor y se ve sin JavaScript.
+La home compone nueve capítulos, en este orden: `Hero`, `Forgia`, `About`, `Build`, `Experience`, `Projects`, `OpenSource`, `Proof` (recomendaciones, certificaciones, formación y últimas entradas del blog) y `Contact`. Cada uno es un componente de servidor en `src/chapters/`. Todo el texto está en el HTML del servidor y se ve sin JavaScript.
 
 ### Idiomas
 
@@ -121,22 +121,14 @@ Detalle en `sgomez/src/app/seo.ts` y en `sgomez/src/lib/seo/`.
 
 Cada proyecto propio es un nodo con su `@id`, y la persona lo firma con `author` y `creator`. Dos reglas que ya han hecho falta:
 
-- **Un proyecto personal no cuelga de SkyQuetz.** La empresa `owns` Synentria y Packatrack porque son productos de la casa. Claude Canvas está bajo la cuenta personal, es MIT y no tiene cliente detrás. Si se colgara del nodo de la empresa, el grafo afirmaría que la consultora es su proveedora. Hay un test que lo impide.
+- **Un proyecto personal no cuelga de la empresa.** Claude Canvas está bajo la cuenta personal, es MIT y no tiene cliente detrás. Hay un test que lo impide.
 - **Un fork se declara como fork.** El nodo de Claude Canvas lleva `isBasedOn` apuntando al repositorio de David Siegel, y `/llms.txt` y `/agents.md` lo repiten en prosa. Su README acredita el original en el primer párrafo y su LICENSE conserva el copyright, así que un grafo que se atribuyera la autoría entera contradiría a las dos fuentes que enlaza.
 
 Los datos del proyecto viven una vez, en `CLAUDE_CANVAS` (`seo.ts`), y de ahí salen el JSON-LD, `/llms.txt`, la carta de la home y la entrada de `projects`.
 
-### Relación con SkyQuetz
+### Relación con Forgia
 
-Son dos entidades distintas y el grafo las mantiene separadas. sgomez.dev es el perfil de una persona, y SkyQuetz Consulting es una empresa en la que esa persona es uno de cuatro socios fundadores. Entre las dos solo se declara la relación, nunca una identidad:
-
-- `Person` (`#person`) es el desarrollador. Su `sameAs` lleva solo sus propias propiedades (nudaui.dev, el blog, GitHub, LinkedIn, npm). `skyquetz.com` no está ahí y no debe estarlo, porque `sameAs` significa "esto también es él".
-- `Organization` (`#skyquetz-org`) es la empresa. Su `sameAs` apunta al `@id` que skyquetz.com usa para sí misma (`https://skyquetz.com/#org`), y eso solo dice que los dos nodos son la misma empresa.
-- Entre las dos, `worksFor`, `memberOf` y `affiliation` en un sentido, y `founder` y `member` en el otro.
-
-skyquetz.com declara a Santiago como cofundador con `sameAs: ["https://sgomez.dev"]`. Las dos mitades importan, porque una afirmación en un solo sentido está sin confirmar. Por eso los datos de `content/index.tsx` (fecha de fundación, número de socios, eslogan) tienen que ser los mismos que publica skyquetz.com.
-
-Y por eso **"cofundador", nunca "fundador"**: son cuatro socios. `/llms.txt` lo dice tres veces a propósito, porque es el error que un modelo comete solo.
+Son dos entidades distintas y el grafo las mantiene separadas: `Person` (`#person`) y `Organization` (`#forgia-org`), cuyo `sameAs` apunta al `@id` que forgia.es usa para sí misma. `forgia.es` no va en el `sameAs` de la persona, porque ese campo significa "esto también es él". Siempre **"cofundador", nunca "fundador"**: son dos socios.
 
 ### El nombre
 

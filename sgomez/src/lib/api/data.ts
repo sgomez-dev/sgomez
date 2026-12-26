@@ -1,4 +1,4 @@
-import { IDENTITY, IDENTITY_TEXT, SKYQUETZ } from "@/app/seo";
+import { IDENTITY, IDENTITY_TEXT, FORGIA } from "@/app/seo";
 import {
   about,
   certifications,
@@ -114,11 +114,11 @@ export function getProfile(lang: Lang = ES): Profile {
     headline: t(hero.title, lang),
     job_title: IDENTITY.jobTitle,
     co_founder_of: {
-      name: SKYQUETZ.name,
-      url: SKYQUETZ.url,
-      // Cofundador, no fundador: son cuatro socios y la API es una de las
+      name: FORGIA.name,
+      url: FORGIA.url,
+      // Cofundador, no fundador: son dos socios y la API es una de las
       // superficies desde las que un modelo se lo puede llevar mal citado.
-      role: "Co-founder (one of four founding partners), leads engineering",
+      role: "Co-founder & CTO (one of two founding partners), leads the whole technical side",
     },
     summary: t(IDENTITY_TEXT.description, lang),
     location: {
@@ -141,7 +141,7 @@ export function getProfile(lang: Lang = ES): Profile {
       { label: "Portfolio", url: IDENTITY.url },
       { label: "Blog", url: "https://blog.sgomez.dev" },
       { label: "NudaUI", url: "https://nudaui.dev" },
-      { label: SKYQUETZ.name, url: SKYQUETZ.url },
+      { label: FORGIA.name, url: FORGIA.url },
       ...contactLinks.map((link) => ({ label: link.label, url: link.url })),
     ],
   };

@@ -20,13 +20,8 @@ import { CONTENT_UPDATED, ROUTE_CATALOGUE, latestContentUpdate, type LogicalPath
  */
 export const IDENTITY_TEXT = {
   description: {
-    es: "Santiago Gómez de la Torre Romero es cofundador y CTO de Forgia (agentes de IA para WhatsApp) y un full-stack engineer que lleva la IA a producción. Cofundador también de SkyQuetz Consulting, creador de NudaUI y de una búsqueda semántica (RAG) en vivo sobre su catálogo. Organizador de GDG Santander.",
-    en: "Santiago Gómez de la Torre Romero is the co-founder & CTO of Forgia (AI agents for WhatsApp) and a full-stack engineer who takes AI to production. Also co-founder of SkyQuetz Consulting, creator of NudaUI and of a live semantic search (RAG) over its catalog. Organizer of GDG Santander.",
-  } satisfies Localized,
-  // Segundo título real de la persona (ver `IDENTITY.coFounderTitle`), en los dos idiomas.
-  coFounderTitle: {
-    es: "Cofundador de SkyQuetz Consulting",
-    en: "Co-founder of SkyQuetz Consulting",
+    es: "Santiago Gómez de la Torre Romero es cofundador y CTO de Forgia (agentes de IA para WhatsApp) y un full-stack engineer que lleva la IA a producción. Creador de NudaUI y de una búsqueda semántica (RAG) en vivo sobre su catálogo.",
+    en: "Santiago Gómez de la Torre Romero is the co-founder & CTO of Forgia (AI agents for WhatsApp) and a full-stack engineer who takes AI to production. Creator of NudaUI and of a live semantic search (RAG) over its catalog.",
   } satisfies Localized,
   // Título real en Forgia: cofundador y CTO, en los dos idiomas.
   coFounderForgiaTitle: {
@@ -44,7 +39,7 @@ export const IDENTITY = {
   // Segundo título real, no un adorno del primero: `jobTitle` acepta varios
   // valores y este es el que conecta a la persona con una organización que
   // existe y que ya lo declara cofundador desde su lado.
-  coFounderTitle: IDENTITY_TEXT.coFounderTitle.es,
+  coFounderTitle: IDENTITY_TEXT.coFounderForgiaTitle.es,
   email: "contact@sgomez.dev",
   image: "https://sgomez.dev/Santiago_Gómez_de_la_Torre_Romero.jpg",
   description: IDENTITY_TEXT.description.es,
@@ -89,73 +84,7 @@ export const IDENTITY = {
 } as const;
 
 /**
- * SkyQuetz Consulting — la organización que cofundó.
- *
- * DOS ENTIDADES, NO UNA. Este sitio es el perfil de una persona; SkyQuetz es una
- * empresa con cuatro socios fundadores. Lo que se declara entre ellas es la
- * relación (founder / worksFor / memberOf), nunca una identidad: `skyquetz.com`
- * no aparece en el `sameAs` del Person, y no debe aparecer, porque ese campo
- * significa "esto también es él".
- *
- * `orgId` NO es un @id inventado para este sitio: es el @id que skyquetz.com usa
- * para sí misma en su propio @graph. Al declararlo como `sameAs` del nodo local
- * de la ORGANIZACIÓN, los dos grafos coinciden en que hablan de la misma
- * empresa, en vez de tratarla como dos compañías distintas con el mismo nombre.
- *
- * La otra mitad de la relación ya existía: skyquetz.com declara su nodo
- * `#founder` (Santiago, jobTitle "Cofundador") con `sameAs` apuntando a
- * https://sgomez.dev. Lo que faltaba era la vuelta, y una afirmación en un
- * solo sentido vale mucho menos que la misma afirmación hecha por las dos
- * partes con los mismos identificadores.
- */
-export const SKYQUETZ = {
-  name: "SkyQuetz Consulting",
-  url: "https://skyquetz.com",
-  orgId: "https://skyquetz.com/#org",
-  founderId: "https://skyquetz.com/#founder",
-  foundingDate: "2026",
-  slogan: "Estándar internacional, trato cercano.",
-  description:
-    "Consultora tecnológica de software a medida con estándar internacional: sistemas, plataformas, automatizaciones e integraciones, además de páginas web, tiendas en línea, aplicaciones y mantenimiento. Atención 100% remota a clientes de habla hispana.",
-  // El mismo texto en inglés, para la narración de /llms.txt, que va en inglés.
-  // Antes se colaba ahí la versión castellana y la frase quedaba a medias
-  // entre los dos idiomas.
-  descriptionEn:
-    "A software consultancy building custom systems, platforms, automations and integrations, plus websites, online stores, apps and maintenance. Fully remote, serving Spanish-speaking clients.",
-  /**
-   * Contacto y sede de la empresa, copiados del nodo `#org` que publica
-   * skyquetz.com (revisado el 4 de octubre de 2026). Antes este sitio daba el
-   * email personal de Santiago y una sede en Santander; skyquetz.com ya publica
-   * su propio `contactPoint` y su dirección, así que mandan esos.
-   *
-   * La dirección es solo el país, porque es lo único que skyquetz.com declara
-   * en su `PostalAddress` (Guatemala). No se completa con ciudad ni calle: una
-   * dirección que la propia empresa no publica sería un dato inventado.
-   */
-  contactType: "sales",
-  contactEmail: "contacto@skyquetz.com",
-  contactUrl: "https://wa.me/34600013216",
-  address: { country: "GT" },
-  synentria: {
-    name: "Synentria",
-    url: "https://synentria.skyquetz.com",
-    description:
-      "Motor de auditoría SEO y GEO: analiza un sitio y devuelve hallazgos priorizados más parches aplicables. Ningún hallazgo lo decide un modelo de lenguaje; todos salen de comprobaciones deterministas.",
-    descriptionEn:
-      "SEO and GEO audit engine: it analyzes a site and returns prioritized findings plus applicable patches. No finding is decided by a language model; all of them come from deterministic checks.",
-  },
-  packatrack: {
-    name: "Packatrack",
-    url: "https://packatrack.skyquetz.com",
-    description:
-      "SaaS B2B de conciliación de liquidaciones para operadores de última milla: calcula lo que una operación debía facturar a partir de sus rutas, tarifas e incidencias, lo compara con la liquidación recibida del carrier y documenta cada diferencia con su dato de origen.",
-    descriptionEn:
-      "B2B SaaS for settlement reconciliation for last-mile operators: it computes what an operation should have invoiced from its routes, rates and incidents, compares it with the settlement received from the carrier and documents every difference with its source data.",
-  },
-} as const;
-
-/**
- * Forgia — la segunda empresa que cofundó (junio de 2026).
+ * Forgia — la empresa que cofundó (junio de 2026) y a la que se dedica.
  *
  * Lo que se afirma sale de forgia.es y de nada más. Son DOS socios fundadores,
  * y Santiago lleva toda la parte técnica. `forgia.es` NO entra en `sameAs` de
@@ -177,7 +106,7 @@ export const FORGIA = {
   telephone: "+34 644 63 60 00",
   /**
    * @id que forgia.es usa para sí misma en su propio JSON-LD. Va en el `sameAs`
-   * del nodo local de la organización (mismo criterio que `SKYQUETZ.orgId`):
+   * del nodo local de la organización:
    * así los dos grafos coinciden en que hablan de la misma empresa.
    */
   orgId: "https://forgia.es/#organization",
@@ -190,17 +119,14 @@ export const FORGIA = {
     "An AI bot system that answers customers and qualifies leads over WhatsApp, with an inbound bot, an outbound bot for B2B prospecting and a CRM panel.",
 } as const;
 
-/** @id local del nodo de Forgia en este grafo (mismo criterio que SKYQUETZ_NODE). */
+/** @id local del nodo de Forgia en este grafo. */
 const FORGIA_NODE = `${IDENTITY.url}/#forgia-org`;
 
 /**
- * Claude Canvas — el proyecto open source, y por qué NO cuelga de SkyQuetz.
+ * Claude Canvas — el proyecto open source, y por qué NO cuelga de ninguna empresa.
  *
  * Es suyo, no de la empresa. El repositorio está bajo su cuenta personal, la
- * licencia es MIT y no hay cliente detrás. SkyQuetz `owns` Synentria y
- * Packatrack porque esos dos SÍ son productos de la casa; colgar de ahí un
- * proyecto personal afirmaría que la empresa es su proveedora, y eso es falso
- * en el único sentido que un grafo entiende. Aquí la única relación declarada
+ * licencia es MIT y no hay cliente detrás. Aquí la única relación declarada
  * es `author`/`creator` desde la persona, igual que NudaUI y el CLI.
  *
  * `basedOn` no es cortesía: esto es un fork del proof of concept de David
@@ -233,20 +159,6 @@ export const CLAUDE_CANVAS = {
   attribution:
     "It is a fork of David Siegel's dvdsgl/claude-canvas, substantially extended and MIT licensed with the original copyright retained.",
 } as const;
-
-/**
- * @id local del nodo de SkyQuetz dentro de ESTE grafo. Es una URL de sgomez.dev
- * a propósito: el nodo es la versión que este sitio afirma de esa empresa, y se
- * ata a la versión canónica (skyquetz.com/#org) con `sameAs`. Reutilizar el @id
- * ajeno aquí sería afirmar que este documento es la fuente de ese nodo, que no
- * lo es.
- *
- * El sufijo `-org` no es decorativo: `#skyquetz` es el ancla de la sección de
- * la página (`<section id="skyquetz">`), y el breadcrumb apunta ahí. Si el nodo
- * de la organización usara ese mismo IRI, el `item` del breadcrumb dejaría de
- * señalar un trozo de página y señalaría a la empresa, que es otra cosa.
- */
-const SKYQUETZ_NODE = `${IDENTITY.url}/#skyquetz-org`;
 
 type JsonLd = Record<string, unknown>;
 
@@ -290,19 +202,15 @@ export const HOME_FAQ: Record<Lang, GraphFaq[]> = {
   es: [
     {
       q: "¿Quién es Santiago Gómez de la Torre Romero?",
-      a: "Santiago Gómez de la Torre Romero es un full-stack engineer afincado en Cantabria, España. Lleva la IA a producción, no a demos. Cofundó Forgia, que crea agentes de IA para WhatsApp, y SkyQuetz Consulting, una consultora de software a medida, y es el creador de NudaUI y de una búsqueda semántica (RAG) en vivo sobre su catálogo. Además organiza el GDG Santander.",
+      a: "Santiago Gómez de la Torre Romero es un full-stack engineer afincado en Cantabria, España. Lleva la IA a producción, no a demos. Es cofundador y CTO de Forgia, que crea agentes de IA para WhatsApp, y el creador de NudaUI y de una búsqueda semántica (RAG) en vivo sobre su catálogo.",
     },
     {
       q: "¿Qué es Forgia y qué papel tiene Santiago Gómez de la Torre en ella?",
-      a: "Forgia (forgia.es) es una empresa que crea agentes de IA para WhatsApp: responden a los clientes de un negocio al instante, cualifican sus leads y avisan a una persona del equipo cuando hay algo que cerrar. Santiago Gómez de la Torre Romero la cofundó en junio de 2026 con Valentino Vargas, dos socios fundadores en total, y lleva toda la parte técnica: arquitectura, desarrollo, los bots y el panel CRM. Es cofundador, no fundador único, y Forgia es una empresa distinta de SkyQuetz Consulting.",
+      a: "Forgia (forgia.es) es una empresa que crea agentes de IA para WhatsApp: responden a los clientes de un negocio al instante, cualifican sus leads y avisan a una persona del equipo cuando hay algo que cerrar. Santiago Gómez de la Torre Romero la cofundó en junio de 2026 con Valentino Vargas, dos socios fundadores en total, y lleva toda la parte técnica: arquitectura, desarrollo, los bots y el panel CRM. Es cofundador, no fundador único.",
     },
     {
       q: "¿Qué hace Santiago Gómez de la Torre con IA y LLMs?",
       a: "Construye sistemas de IA medibles en producción. Diseña pipelines de RAG con embeddings y retrieval, evalúa con golden sets propios e integra LLMs en producto real. Levantó la búsqueda semántica de NudaUI y subió la precisión del primer resultado del 67% al 80% (hit@1). También mantiene en producción un asistente conversacional B2B sobre la API de Claude.",
-    },
-    {
-      q: "¿Qué es SkyQuetz Consulting y qué papel tiene Santiago Gómez de la Torre en ella?",
-      a: "SkyQuetz Consulting es una consultora de software a medida que Santiago Gómez de la Torre cofundó en 2026 con tres socios más, cuatro fundadores en total. Trabaja 100% en remoto para clientes de habla hispana y cada proyecto lo lidera en persona el ingeniero que lo construye. Santiago lleva la ingeniería, que incluye arquitectura, código y los productos propios de la casa, entre ellos Synentria, un motor de auditoría SEO y GEO, y Packatrack, un SaaS de conciliación de liquidaciones para operadores de última milla. Es cofundador, no fundador único.",
     },
     {
       q: "¿Qué es NudaUI?",
@@ -314,7 +222,7 @@ export const HOME_FAQ: Record<Lang, GraphFaq[]> = {
     },
     {
       q: "¿Qué es Claude Canvas?",
-      a: "Claude Canvas es un plugin open source de Claude Code, creado y mantenido por Santiago Gómez de la Torre, que le da a Claude una pantalla propia. Abre un panel interactivo de terminal junto a la conversación y la respuesta de la persona vuelve al modelo como un valor exacto (qué fichero, qué hunks de un diff, qué campos de un formulario) en vez de prosa que tenga que interpretar. Trae nueve tipos de panel (picker, form, table, image, diff, dashboard, calendar, document y flight), un transporte propio por socket local, más de 600 tests y CI en Linux, macOS y Windows. Es MIT y es un fork del proof of concept de David Siegel (dvdsgl/claude-canvas), ampliado a fondo y conservando su copyright. Es un proyecto personal de Santiago, no un producto de SkyQuetz Consulting.",
+      a: "Claude Canvas es un plugin open source de Claude Code, creado y mantenido por Santiago Gómez de la Torre, que le da a Claude una pantalla propia. Abre un panel interactivo de terminal junto a la conversación y la respuesta de la persona vuelve al modelo como un valor exacto (qué fichero, qué hunks de un diff, qué campos de un formulario) en vez de prosa que tenga que interpretar. Trae nueve tipos de panel (picker, form, table, image, diff, dashboard, calendar, document y flight), un transporte propio por socket local, más de 600 tests y CI en Linux, macOS y Windows. Es MIT y es un fork del proof of concept de David Siegel (dvdsgl/claude-canvas), ampliado a fondo y conservando su copyright. Es un proyecto personal de Santiago, no un producto de Forgia.",
     },
     {
       q: "¿Con qué tecnologías trabaja Santiago Gómez de la Torre?",
@@ -328,19 +236,15 @@ export const HOME_FAQ: Record<Lang, GraphFaq[]> = {
   en: [
     {
       q: "Who is Santiago Gómez de la Torre Romero?",
-      a: "Santiago Gómez de la Torre Romero is a full-stack engineer based in Cantabria, Spain. He takes AI to production, not to demos. He co-founded Forgia, which builds AI agents for WhatsApp, and SkyQuetz Consulting, a custom software consultancy, and is the creator of NudaUI and of a live semantic search (RAG) over its catalog. He also organizes GDG Santander.",
+      a: "Santiago Gómez de la Torre Romero is a full-stack engineer based in Cantabria, Spain. He takes AI to production, not to demos. He is the co-founder & CTO of Forgia, which builds AI agents for WhatsApp, and the creator of NudaUI and of a live semantic search (RAG) over its catalog.",
     },
     {
       q: "What is Forgia and what is Santiago Gómez de la Torre's role in it?",
-      a: "Forgia (forgia.es) is a company that builds AI agents for WhatsApp: they answer a business's customers instantly, qualify its leads and alert a person on the team when there is something to close. Santiago Gómez de la Torre Romero co-founded it in June 2026 with Valentino Vargas, two founders in total, and leads its whole technical side: architecture, development, the bots and the CRM panel. He is a co-founder, not the sole founder, and Forgia is a separate company from SkyQuetz Consulting.",
+      a: "Forgia (forgia.es) is a company that builds AI agents for WhatsApp: they answer a business's customers instantly, qualify its leads and alert a person on the team when there is something to close. Santiago Gómez de la Torre Romero co-founded it in June 2026 with Valentino Vargas, two founders in total, and leads its whole technical side: architecture, development, the bots and the CRM panel. He is a co-founder, not the sole founder.",
     },
     {
       q: "What does Santiago Gómez de la Torre do with AI and LLMs?",
       a: "He builds measurable AI systems in production. He designs RAG pipelines with embeddings and retrieval, evaluates with his own golden sets and integrates LLMs into real products. He built NudaUI's semantic search and raised first-result precision from 67% to 80% (hit@1). He also runs a B2B conversational assistant in production on the Claude API.",
-    },
-    {
-      q: "What is SkyQuetz Consulting and what is Santiago Gómez de la Torre's role in it?",
-      a: "SkyQuetz Consulting is a custom software consultancy that Santiago Gómez de la Torre co-founded in 2026 with three more partners, four founders in total. It works 100% remotely for Spanish-speaking clients and every project is led in person by the engineer who builds it. Santiago leads engineering, which covers architecture, code and the company's own products, among them Synentria, an SEO and GEO audit engine, and Packatrack, a settlement reconciliation SaaS for last-mile operators. He is a co-founder, not the sole founder.",
     },
     {
       q: "What is NudaUI?",
@@ -352,7 +256,7 @@ export const HOME_FAQ: Record<Lang, GraphFaq[]> = {
     },
     {
       q: "What is Claude Canvas?",
-      a: "Claude Canvas is an open-source Claude Code plugin, created and maintained by Santiago Gómez de la Torre, that gives Claude a display of its own. It opens an interactive terminal pane beside the conversation and the person's answer comes back to the model as an exact value (which file, which hunks of a diff, which form fields) instead of prose it has to interpret. It has nine canvas kinds (picker, form, table, image, diff, dashboard, calendar, document and flight), a transport of its own over a local socket, more than 600 tests and CI on Linux, macOS and Windows. It is MIT licensed and a fork of David Siegel's proof of concept (dvdsgl/claude-canvas), substantially extended, keeping his copyright. It is a personal project of Santiago's, not a SkyQuetz Consulting product.",
+      a: "Claude Canvas is an open-source Claude Code plugin, created and maintained by Santiago Gómez de la Torre, that gives Claude a display of its own. It opens an interactive terminal pane beside the conversation and the person's answer comes back to the model as an exact value (which file, which hunks of a diff, which form fields) instead of prose it has to interpret. It has nine canvas kinds (picker, form, table, image, diff, dashboard, calendar, document and flight), a transport of its own over a local socket, more than 600 tests and CI on Linux, macOS and Windows. It is MIT licensed and a fork of David Siegel's proof of concept (dvdsgl/claude-canvas), substantially extended, keeping his copyright. It is a personal project of Santiago's, not a Forgia product.",
     },
     {
       q: "Which technologies does Santiago Gómez de la Torre work with?",
@@ -430,7 +334,6 @@ export function personGraph(lang: Lang = "es", page: GraphPage = HOME_PAGE): Jso
       jobTitle: [
         IDENTITY.jobTitle,
         IDENTITY_TEXT.coFounderForgiaTitle[lang],
-        IDENTITY_TEXT.coFounderTitle[lang],
       ],
       description: IDENTITY_TEXT.description[lang],
       sameAs: [...IDENTITY.sameAs],
@@ -442,32 +345,18 @@ export function personGraph(lang: Lang = "es", page: GraphPage = HOME_PAGE): Jso
         addressRegion: IDENTITY.location.region,
         addressCountry: IDENTITY.location.country,
       },
-      // Las dos empresas cofundadas, por referencia a sus nodos de más abajo
-      // (no repetidas en línea) para que cada organización exista UNA vez en
-      // el grafo y todo lo que la señale apunte al mismo sitio. Evenbytes ya
-      // no va aquí: dejó de trabajar allí en octubre de 2026.
+      // La empresa cofundada, por referencia a su nodo de más abajo (no repetida
+      // en línea) para que exista UNA vez en el grafo.
       worksFor: [
-        { "@id": SKYQUETZ_NODE },
         { "@id": FORGIA_NODE },
       ],
-      affiliation: { "@id": SKYQUETZ_NODE },
+      affiliation: { "@id": FORGIA_NODE },
       alumniOf: {
         "@type": "CollegeOrUniversity",
         name: "Universidad Europea del Atlántico",
         url: "https://www.uneatlantico.es",
       },
       memberOf: [
-        {
-          "@type": "Organization",
-          name: "Google Developer Group (GDG) Santander",
-          address: {
-            "@type": "PostalAddress",
-            addressLocality: "Santander",
-            addressRegion: "Cantabria",
-            addressCountry: "ES",
-          },
-        },
-        { "@id": SKYQUETZ_NODE },
         { "@id": FORGIA_NODE },
       ],
       hasOccupation: {
@@ -501,66 +390,11 @@ export function personGraph(lang: Lang = "es", page: GraphPage = HOME_PAGE): Jso
         { "@id": `${IDENTITY.url}/#nudaui-rag` },
         { "@id": `${IDENTITY.url}/#claude-canvas` },
         { "@id": `${IDENTITY.url}/#sgomez-cli` },
-        { "@id": SKYQUETZ_NODE },
         { "@id": FORGIA_NODE },
-        { "@id": `${IDENTITY.url}/#synentria` },
-        { "@id": `${IDENTITY.url}/#packatrack` },
       ],
     },
     {
-      // La empresa cofundada, como entidad propia y separada de la persona.
-      // `sameAs` apunta al @id que skyquetz.com usa para sí misma: eso empareja
-      // esta ORGANIZACIÓN con esa, y nada más. `founder` la devuelve a la
-      // persona, cerrando el círculo que skyquetz.com ya abría desde su lado.
-      "@type": ["Organization", "ProfessionalService"],
-      "@id": SKYQUETZ_NODE,
-      name: SKYQUETZ.name,
-      alternateName: "SkyQuetz",
-      url: SKYQUETZ.url,
-      sameAs: [SKYQUETZ.orgId],
-      description: x(SKYQUETZ.description, SKYQUETZ.descriptionEn),
-      // El eslogan es la frase de marca y solo existe en español: se conserva
-      // tal cual en los dos idiomas en vez de inventar una traducción.
-      slogan: SKYQUETZ.slogan,
-      foundingDate: SKYQUETZ.foundingDate,
-      // Cofundador, no fundador único: son cuatro socios. Declarar solo a uno
-      // como `founder` sería más vistoso y falso, y skyquetz.com declara a los
-      // cuatro, así que las dos webs se contradirían.
-      founder: { "@id": PERSON },
-      member: { "@id": PERSON },
-      employee: { "@id": PERSON },
-      numberOfEmployees: { "@type": "QuantitativeValue", value: 4 },
-      areaServed: [
-        { "@type": "Country", name: x("España", "Spain") },
-        { "@type": "AdministrativeArea", name: x("Latinoamérica", "Latin America") },
-      ],
-      knowsLanguage: ["es", "en"],
-      // contactPoint + address: las dos propiedades con las que un agente
-      // comprueba que detrás del nombre hay una empresa a la que se puede
-      // escribir y un sitio donde opera. Sin ellas el nodo describe una marca,
-      // no un negocio.
-      contactPoint: [
-        {
-          "@type": "ContactPoint",
-          contactType: SKYQUETZ.contactType,
-          email: SKYQUETZ.contactEmail,
-          url: SKYQUETZ.contactUrl,
-          availableLanguage: ["Spanish", "English"],
-          areaServed: ["ES", "419"],
-        },
-      ],
-      email: SKYQUETZ.contactEmail,
-      address: {
-        "@type": "PostalAddress",
-        addressCountry: SKYQUETZ.address.country,
-      },
-      owns: [
-        { "@id": `${IDENTITY.url}/#synentria` },
-        { "@id": `${IDENTITY.url}/#packatrack` },
-      ],
-    },
-    {
-      // Forgia: otra empresa cofundada, entidad propia. Son dos socios
+      // Forgia: la empresa cofundada, entidad propia. Son dos socios
       // fundadores; Santiago es uno de ellos, no el fundador único.
       "@type": "Organization",
       "@id": FORGIA_NODE,
@@ -599,41 +433,6 @@ export function personGraph(lang: Lang = "es", page: GraphPage = HOME_PAGE): Jso
         },
       ],
       email: FORGIA.contactEmail,
-    },
-    {
-      "@type": "SoftwareApplication",
-      "@id": `${IDENTITY.url}/#synentria`,
-      name: SKYQUETZ.synentria.name,
-      applicationCategory: "BusinessApplication",
-      applicationSubCategory: "SEO and GEO website analysis",
-      operatingSystem: "Any",
-      url: SKYQUETZ.synentria.url,
-      description: x(SKYQUETZ.synentria.description, SKYQUETZ.synentria.descriptionEn),
-      inLanguage: "es-ES",
-      isAccessibleForFree: true,
-      offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
-      // creator = él; provider = la empresa. skyquetz.com declara exactamente
-      // lo mismo desde su lado (creator apunta a su nodo #founder, que es esta
-      // misma persona), así que las dos webs coinciden en quién lo construyó.
-      creator: { "@id": PERSON },
-      author: { "@id": PERSON },
-      provider: { "@id": SKYQUETZ_NODE },
-      publisher: { "@id": SKYQUETZ_NODE },
-    },
-    {
-      "@type": "SoftwareApplication",
-      "@id": `${IDENTITY.url}/#packatrack`,
-      name: SKYQUETZ.packatrack.name,
-      applicationCategory: "BusinessApplication",
-      applicationSubCategory: "Last-mile settlement reconciliation",
-      operatingSystem: "Any",
-      url: SKYQUETZ.packatrack.url,
-      description: x(SKYQUETZ.packatrack.description, SKYQUETZ.packatrack.descriptionEn),
-      inLanguage: "es-ES",
-      creator: { "@id": PERSON },
-      author: { "@id": PERSON },
-      provider: { "@id": SKYQUETZ_NODE },
-      publisher: { "@id": SKYQUETZ_NODE },
     },
     {
       "@type": "SoftwareApplication",

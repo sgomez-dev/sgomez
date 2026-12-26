@@ -3,7 +3,7 @@ import { SHARDS, mulberry32 } from "../../sgomez/src/lib/lost/shards";
 import { cells } from "./geometry";
 
 /**
- * Línea de tiempo pura del capítulo 07 (SkyQuetzMonogram): 2,5 s a 60 fps, 850x506 (el doble del logotipo de la página).
+ * Línea de tiempo pura del logotipo de cristal (GlassLogoReveal): 2,5 s a 60 fps, 850x506 (el doble del logotipo de la página).
  * Los doce fragmentos del cristal del 404 llegan de lejos, girando, y se juntan en una placa de cristal entera. El logotipo
  * se enfoca ENCIMA de la placa, que aún está entera, y solo cuando ya se lee el cristal se funde a transparente. Así nunca
  * hay un cristal a medio opacar sobre un logotipo a medio formar (un velo gris que oscurecía los dos): el logotipo ya está
@@ -29,7 +29,7 @@ export const F_LOGO_START = 92;
 export const F_LOGO_END = 118;
 /**
  * La placa se va cuando el logotipo ya se lee. No baja de opacidad (un cristal a medio opacar sobre negro es un velo gris):
- * se disuelve con un umbral de ruido (ver SkyQuetzMonogram), así cada punto es cristal vivo o es transparente, y solo hay
+ * se disuelve con un umbral de ruido (ver GlassLogoReveal), así cada punto es cristal vivo o es transparente, y solo hay
  * un borde fino entre ambos.
  */
 export const F_GLASS_START = 108;
@@ -79,7 +79,7 @@ export function monoShardState(i: number, f: number, layout: Layout = LAYOUT): M
   const t = clamp01((f - s.delay) / FLY);
   if (t >= 1) return rest;
   const e = easeOutQuart(t);
-  // Un encuadre más apaisado que el de SkyQuetz (sx mayor) abre la salida en horizontal, para que nada empiece ya dentro.
+  // Un encuadre más apaisado que el de referencia (sx mayor) abre la salida en horizontal, para que nada empiece ya dentro.
   const off = s.off.clone();
   off.x *= layout.sx / LAYOUT.sx;
   const pos = rest.pos.clone().add(off.multiplyScalar(1 - e));

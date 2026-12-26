@@ -6,7 +6,6 @@ import Build from "@/chapters/Build";
 import Experience from "@/chapters/Experience";
 import Projects from "@/chapters/Projects";
 import OpenSource from "@/chapters/OpenSource";
-import SkyQuetz from "@/chapters/SkyQuetz";
 import Forgia from "@/chapters/Forgia";
 import Proof from "@/chapters/Proof";
 import Contact from "@/chapters/Contact";
@@ -99,7 +98,6 @@ describe("A2: sin rayas ni dobles guiones en el texto", () => {
             <Experience lang={lang} />
             <Projects lang={lang} />
             <OpenSource lang={lang} />
-            <SkyQuetz lang={lang} />
             <Forgia lang={lang} />
             <Proof lang={lang} />
             <Contact lang={lang} />

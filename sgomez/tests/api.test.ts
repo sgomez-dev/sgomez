@@ -48,7 +48,7 @@ describe("respuestas correctas", () => {
     const data = payload.data as unknown as Record<string, unknown>;
     expect(data.name).toBe("Santiago Gómez de la Torre Romero");
     expect(data.email).toMatch(/@sgomez\.dev$/);
-    // Cuatro socios: la API no puede sugerir que fundó la empresa él solo.
+    // Dos socios: la API no puede sugerir que fundó la empresa él solo.
     expect(String((data.co_founder_of as Record<string, string>).role)).toMatch(/co-founder/i);
     expect((data.availability as Record<string, unknown>).open_to_work).toBe(true);
   });

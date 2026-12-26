@@ -35,7 +35,7 @@ describe("/llms.txt", () => {
     expect(text).toMatch(/Verify who Santiago/);
     expect(text).toMatch(/Check whether he has shipped with a given technology/);
     // Y en que diga también cuándo NO es la fuente correcta.
-    expect(text).toMatch(/Do not use it as the source for SkyQuetz/);
+    expect(text).toMatch(/Do not use it as the source for Forgia/);
   });
 
   it("anuncia la API y los ficheros para máquinas por su nombre", async () => {
@@ -122,42 +122,41 @@ describe("robots.txt", () => {
 });
 
 describe("JSON-LD de la organización", () => {
-  const organization = nodeOfType("ProfessionalService");
+  const organization = graph.find((node) => node["@id"] === "https://sgomez.dev/#forgia-org")!;
 
   it("declara contactPoint con email y tipo de contacto", () => {
     const contactPoints = organization.contactPoint as Node[];
     expect(Array.isArray(contactPoints)).toBe(true);
     const [contact] = contactPoints;
     expect(contact["@type"]).toBe("ContactPoint");
-    // Los mismos datos que el nodo #org de skyquetz.com, no el email personal.
+    // Los mismos datos que el nodo #organization de forgia.es, no el email personal.
     expect(contact.contactType).toBe("sales");
-    expect(contact.email).toBe("contacto@skyquetz.com");
-    expect(contact.url).toBe("https://wa.me/34600013216");
-    expect(organization.email).toBe("contacto@skyquetz.com");
-    expect(contact.availableLanguage).toEqual(["Spanish", "English"]);
+    expect(contact.email).toBe("forgia@forgia.es");
+    expect(contact.url).toBe("https://wa.me/34644636000");
+    expect(organization.email).toBe("forgia@forgia.es");
+    expect(contact.availableLanguage).toEqual(["Spanish"]);
   });
 
-  it("declara address como PostalAddress, solo con el país que publica skyquetz.com", () => {
+  it("declara address como PostalAddress, en Santander", () => {
     const address = organization.address as Node;
-    expect(address).toEqual({ "@type": "PostalAddress", addressCountry: "GT" });
+    expect(address).toEqual({ "@type": "PostalAddress", addressLocality: "Santander", addressRegion: "Cantabria", addressCountry: "ES" });
   });
 
   it("mantiene la relación con la persona sin fusionar las dos entidades", () => {
-    // sameAs de la empresa apunta al @id que skyquetz.com usa para sí misma,
-    // y el sameAs de la persona NO contiene skyquetz.com. Si esto se rompe,
+    // sameAs de la empresa apunta al @id que forgia.es usa para sí misma,
+    // y el sameAs de la persona NO contiene forgia.es. Si esto se rompe,
     // el grafo pasa a afirmar que la persona y la empresa son lo mismo.
-    expect(organization.sameAs).toEqual(["https://skyquetz.com/#org"]);
+    expect(organization.sameAs).toEqual(["https://forgia.es/#organization"]);
     const person = nodeOfType("Person");
-    expect(person.sameAs).not.toContain("https://skyquetz.com");
-    expect(organization.founder).toEqual({ "@id": "https://sgomez.dev/#person" });
-    expect(organization.numberOfEmployees).toEqual({ "@type": "QuantitativeValue", value: 4 });
+    expect(person.sameAs).not.toContain("https://forgia.es");
+    expect(organization.founder).toContainEqual({ "@id": "https://sgomez.dev/#person" });
+    expect(organization.founder).toHaveLength(2);
   });
 
-  it("las organizaciones nombradas en la persona llevan su localidad", () => {
+  it("la persona solo trabaja en Forgia", () => {
     const person = nodeOfType("Person");
-    expect(JSON.stringify(person.worksFor)).not.toMatch(/Evenbytes/i);
-    const gdg = (person.memberOf as Node[])[0];
-    expect((gdg.address as Node).addressLocality).toBe("Santander");
+    expect(person.worksFor).toEqual([{ "@id": "https://sgomez.dev/#forgia-org" }]);
+    expect(person.memberOf).toEqual([{ "@id": "https://sgomez.dev/#forgia-org" }]);
   });
 });
 
@@ -184,13 +183,8 @@ describe("Claude Canvas en el grafo", () => {
     expect((basedOn?.author as Node)?.name).toBe(CLAUDE_CANVAS.basedOnAuthor);
   });
 
-  it("NO cuelga de SkyQuetz: es un proyecto de la persona, no de la empresa", () => {
-    // Lo que esta prueba protege es una afirmación, no un campo. La empresa
-    // `owns` Synentria y Packatrack porque son suyos; si alguien añadiera
-    // aquí este nodo, el grafo pasaría a decir que un proyecto personal es
-    // producto de la consultora.
-    const organization = nodeOfType("ProfessionalService");
-    expect(organization.owns).not.toContainEqual({ "@id": "https://sgomez.dev/#claude-canvas" });
+  it("NO cuelga de Forgia: es un proyecto de la persona, no de la empresa", () => {
+    // Lo que esta prueba protege es una afirmación, no un campo: un proyecto personal no es producto de la empresa.
     expect(canvas?.provider).toBeUndefined();
     expect(canvas?.publisher).toBeUndefined();
   });
@@ -223,7 +217,7 @@ describe("Claude Canvas en el grafo", () => {
     expect(text).toContain(CLAUDE_CANVAS.url);
     expect(text).toContain(CLAUDE_CANVAS.repo);
     expect(text).toContain(CLAUDE_CANVAS.basedOn);
-    expect(text).toMatch(/not a SkyQuetz Consulting product/);
+    expect(text).toMatch(/not a Forgia product/);
   });
 
   it("/agents.md avisa de los dos errores que un modelo comete solo", async () => {
@@ -231,7 +225,7 @@ describe("Claude Canvas en el grafo", () => {
     // Atribuírselo entero, o atribuírselo a la empresa.
     expect(text).toContain(CLAUDE_CANVAS.basedOn);
     expect(text).toMatch(/is a fork/);
-    expect(text).toMatch(/is his, not SkyQuetz Consulting's/);
+    expect(text).toMatch(/is his, not Forgia's/);
   });
 });
 

@@ -3,7 +3,7 @@ import { test, expect } from "./fixtures";
 import { FORGIA_REVEAL } from "../src/lib/monogram";
 
 /**
- * El logotipo de Forgia se forma una vez con el cristal, como el de SkyQuetz. La `<img>` es el contenido y la que queda.
+ * El logotipo de Forgia se forma una vez con el cristal. La `<img>` es el contenido y la que queda.
  * La brasa del punto no se ve mientras suena el vídeo y, al terminar, se enciende por tiempo.
  */
 const VIDEO = /\/media\/forgia\/reveal\.(webm|mp4)/;

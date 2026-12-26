@@ -3,7 +3,7 @@ import { GlassLogoReveal } from "./GlassLogoReveal";
 import type { Layout } from "./monogram-timeline";
 
 /**
- * La placa de Forgia: tan alta como la de SkyQuetz (el encuadre tiene la misma cámara) y estirada al ancho del vídeo, que
+ * La placa de Forgia: tan alta como la de referencia (el encuadre tiene la misma cámara) y estirada al ancho del vídeo, que
  * es 3,45 veces su alto, hasta cubrir el logotipo. Las celdas se estiran con ella y siguen encajando.
  */
 const LAYOUT_FORGIA: Layout = { sx: 4.2, scale: 1.3, shard: 0.99 };
@@ -11,8 +11,8 @@ const LAYOUT_FORGIA: Layout = { sx: 4.2, scale: 1.3, shard: 0.99 };
 export type ForgiaRevealProps = { bg: string };
 
 /**
- * El logotipo de Forgia (FORGIA. con el punto dorado) que se forma con el cristal del 404, como el de SkyQuetz. Geometría
- * en `FORGIA_REVEAL` (sgomez/src/lib/monogram.ts). El destello es el oro caliente de la forja, no el menta de SkyQuetz.
+ * El logotipo de Forgia (FORGIA. con el punto dorado) que se forma con el cristal del 404. Geometría
+ * en `FORGIA_REVEAL` (sgomez/src/lib/monogram.ts). El destello es el oro caliente de la forja.
  *
  * El punto lo tapa la brasa del DOM (`data-ember`): el vídeo la dibuja apagada encima del punto, igual que el primer
  * fotograma de `mo-heat-ember` (fondo `--forge-cold`, sin halo, escala 1), y al terminar el CSS la enciende. Así el

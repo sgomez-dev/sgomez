@@ -8,7 +8,6 @@ import Build from "@/chapters/Build";
 import Experience from "@/chapters/Experience";
 import Projects from "@/chapters/Projects";
 import OpenSource from "@/chapters/OpenSource";
-import SkyQuetz from "@/chapters/SkyQuetz";
 import Forgia from "@/chapters/Forgia";
 import Proof from "@/chapters/Proof";
 import Contact from "@/chapters/Contact";
@@ -21,7 +20,7 @@ import { CLAUDE_CANVAS } from "@/app/seo";
 import { siteFigures } from "@/lib/content/figures";
 import { getDictionary } from "@/i18n";
 import { fill } from "@/i18n/fill";
-import { about, forgia, experience } from "@/app/content";
+import { about, forgia } from "@/app/content";
 import { t } from "@/lib/content/localized";
 
 const figuresMock = vi.hoisted(() => ({ override: null as null | { years: number | null; projects: number; certifications: number } }));
@@ -119,7 +118,6 @@ describe("capítulos 04–07", () => {
         <Experience lang={lang} />
         <Projects lang={lang} />
         <OpenSource lang={lang} />
-        <SkyQuetz lang={lang} />
       </>,
     );
     it(`${lang}: todas las experiencias y todos los proyectos`, () => {
@@ -127,7 +125,7 @@ describe("capítulos 04–07", () => {
       for (const p of getProjects(lang)) expect(html).toContain(esc(p.title));
     });
     it(`${lang}: anclas estables`, () => {
-      for (const id of ["experience", "work", "open-source", "skyquetz"]) expect(html).toContain(`id="${id}"`);
+      for (const id of ["experience", "work", "open-source"]) expect(html).toContain(`id="${id}"`);
     });
     it(`${lang}: Claude Canvas conserva su atribución`, () => {
       expect(html).toMatch(/David Siegel/);
@@ -148,13 +146,6 @@ describe("capítulos 04–07", () => {
         expect(html).toContain(liveUrl(p.url) ? `${esc(p.title)}${action}` : esc(p.title));
       }
       expect(html).toContain('rel="noopener"');
-    });
-    it(`${lang}: SkyQuetz con logo, monograma y dos productos`, () => {
-      const sq = html.slice(html.indexOf('id="skyquetz"'));
-      expect(sq).toContain("/brand/skyquetz-logo.webp");
-      expect(sq).toContain('data-motion="monogram"');
-      expect(sq).toContain("Synentria");
-      expect(sq).toContain("Packatrack");
     });
     it(`${lang}: Open source con tres bloques build`, () => {
       expect(html.match(/data-motion="build"/g)).toHaveLength(3);
@@ -201,11 +192,6 @@ describe("capítulos 04–07", () => {
       });
     });
   }
-  it("el eslogan de SkyQuetz es la frase de marca en español, también en inglés", () => {
-    const html = renderToStaticMarkup(<SkyQuetz lang="en" />);
-    expect(html).toMatch(/<p[^>]*lang="es"[^>]*>Estándar internacional, trato cercano\.<\/p>/);
-    expect(html).not.toContain("International standard");
-  });
 });
 
 describe("capítulos 08–09 en HTML de servidor", () => {
@@ -344,8 +330,7 @@ describe("Tasks 5 y 6: contratos de marcado del movimiento", () => {
   for (const lang of ["es", "en"] as const) {
     it(`${lang}: la experiencia lleva su escena fijable con el número de tarjetas`, () => {
       const html = renderToStaticMarkup(<Experience lang={lang} />);
-      // Las entradas con `onPage: false` (SkyQuetz) siguen en la API pero no se pintan.
-      const n = getExperience(lang).filter((_, i) => experience[i].onPage !== false).length;
+      const n = getExperience(lang).length;
       expect(html).toMatch(new RegExp(`<section[^>]*data-pin=""[^>]*style="--n:${n}"`));
       expect(html).toMatch(/data-pin-stage=""/);
       expect(html).toMatch(/data-pin-progress=""[^>]*aria-hidden="true"/);
